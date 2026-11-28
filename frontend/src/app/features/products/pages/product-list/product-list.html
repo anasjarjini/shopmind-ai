@@ -1,0 +1,798 @@
+
+<!-- SHOPMIND AI — CATALOGUE PREMIUM -->
+
+<div class="min-h-screen bg-background">
+
+  <!-- ==========================================
+       1. BANNIÈRE DU CATALOGUE
+       ========================================== -->
+
+  <section class="relative overflow-hidden bg-[#1A1A1A] text-white">
+
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+
+      <nav aria-label="Fil d'Ariane" class="mb-5 flex items-center gap-2 text-xs text-gray-400">
+        <a routerLink="/" class="hover:text-white">Accueil</a>
+        <span>/</span>
+        <span class="text-white">Catalogue</span>
+      </nav>
+
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-orange-300">
+        ShopMind Collection
+      </p>
+
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+        {{ title() }}<span class="text-primary">.</span>
+      </h1>
+
+      <p class="mt-4 max-w-xl text-sm leading-7 text-gray-300 sm:text-base">
+        {{ subtitle() }}
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ==========================================
+       2. CONTENU DU CATALOGUE
+       ========================================== -->
+
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- Bouton filtres mobile -->
+    <button
+      type="button"
+      (click)="mobileFiltersOpen.set(!mobileFiltersOpen())"
+      [attr.aria-expanded]="mobileFiltersOpen()"
+      aria-controls="catalog-filters"
+      class="mb-6 flex min-h-12 w-full items-center justify-between rounded-xl border border-border bg-white px-5 text-sm font-semibold text-gray-900 lg:hidden"
+    >
+      <span>Filtres du catalogue</span>
+      <span aria-hidden="true">{{ mobileFiltersOpen() ? '−' : '+' }}</span>
+    </button>
+
+    <div class="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+
+      <!-- ========================================
+           3. SIDEBAR FILTRES
+           ======================================== -->
+
+      <aside
+        id="catalog-filters"
+        [class.hidden]="!mobileFiltersOpen()"
+        class="rounded-2xl border border-border bg-[#FAFAFA] lg:sticky lg:top-24 lg:block"
+      >
+
+        <!-- Titre sidebar -->
+        <div class="border-b border-border px-5 py-6">
+
+          <div class="flex items-center justify-between">
+
+            <h2 class="text-lg font-extrabold text-gray-950">
+              Filtres
+            </h2>
+
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5 text-[#C2410C]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 7h16M7 12h10M10 17h4" />
+            </svg>
+
+          </div>
+
+          <p class="mt-2 text-xs text-muted">
+            Affinez votre sélection
+          </p>
+
+        </div>
+
+        <!-- ====================================
+             CATÉGORIES
+             ==================================== -->
+
+        <div class="border-b border-border px-5 py-6">
+
+          <h3 class="mb-5 text-sm font-bold text-gray-950">
+            Catégories
+          </h3>
+
+          <div class="space-y-2">
+
+            <!-- Toutes les catégories -->
+            <a
+              routerLink="/products"
+              class="flex min-h-10 items-center gap-3 rounded-lg px-2 text-sm hover:bg-white"
+              [class.font-bold]="activeQuery().categoryId === null && !activeQuery().name"
+              [class.text-orange-700]="activeQuery().categoryId === null && !activeQuery().name"
+            >
+
+              <span
+                class="flex h-4 w-4 items-center justify-center rounded border border-gray-300"
+                [class.bg-primary]="activeQuery().categoryId === null && !activeQuery().name"
+              >
+                @if (activeQuery().categoryId === null && !activeQuery().name) {
+                  <span class="text-xs font-bold text-gray-950">✓</span>
+                }
+              </span>
+
+              Tous les produits
+
+            </a>
+
+            @for (category of categories; track category.id) {
+
+              <a
+                routerLink="/products"
+                [queryParams]="{ categoryId: category.id }"
+                class="flex min-h-10 items-center gap-3 rounded-lg px-2 text-sm text-gray-700 transition-colors hover:bg-white"
+                [class.font-bold]="activeQuery().categoryId === category.id"
+                [class.text-orange-700]="activeQuery().categoryId === category.id"
+              >
+
+                <span
+                  class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-gray-300"
+                  [class.bg-primary]="activeQuery().categoryId === category.id"
+                >
+                  @if (activeQuery().categoryId === category.id) {
+                    <span class="text-xs font-bold text-gray-950">✓</span>
+                  }
+                </span>
+
+                <span>{{ category.label }}</span>
+
+              </a>
+
+            }
+
+          </div>
+
+        </div>
+
+        <!-- ====================================
+             MARQUES
+             ==================================== -->
+
+        <div class="border-b border-border px-5 py-6">
+
+          <div class="mb-5 flex items-center justify-between">
+
+            <h3 class="text-sm font-bold text-gray-950">
+              Marques
+            </h3>
+
+            <span class="text-xs text-muted">
+              {{ brands().length }}
+            </span>
+
+          </div>
+
+          @for (brand of visibleBrands(); track brand.name) {
+
+            <label
+              class="flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-2 text-sm text-gray-700 transition hover:bg-white"
+            >
+
+              <input
+                type="checkbox"
+                [checked]="selectedBrands().includes(brand.name)"
+                (change)="toggleBrand(brand.name)"
+                class="h-4 w-4 rounded border-gray-300 accent-[#FF6A00]"
+              />
+
+              <span class="min-w-0 flex-1 truncate">
+                {{ brand.name }}
+              </span>
+
+              <span class="text-xs tabular-nums text-muted">
+                {{ brand.count }}
+              </span>
+
+            </label>
+
+          }
+
+          @if (brands().length > 6) {
+
+            <button
+              type="button"
+              (click)="showAllBrands.set(!showAllBrands())"
+              class="mt-4 min-h-10 text-xs font-bold text-[#C2410C] hover:underline"
+            >
+              {{ showAllBrands() ? 'Voir moins' : 'Voir toutes les marques' }}
+            </button>
+
+          }
+
+        </div>
+
+        <!-- ====================================
+             FILTRE DE PRIX
+             ==================================== -->
+
+        <div class="px-5 py-6">
+
+          <h3 class="mb-2 text-sm font-bold text-gray-950">
+            Fourchette de prix
+          </h3>
+
+          <p class="mb-5 text-xs text-muted">
+            Choisissez votre budget
+          </p>
+
+          <div class="grid grid-cols-2 gap-3">
+
+            <label>
+              <span class="mb-2 block text-xs text-muted">
+                Minimum
+              </span>
+
+              <input
+                type="number"
+                min="0"
+                placeholder="0"
+                [value]="minPrice() ?? ''"
+                (input)="setMinPrice($any($event.target).value)"
+                class="h-11 w-full rounded-xl border border-border bg-white px-3 text-sm outline-none focus:border-primary"
+              />
+            </label>
+
+            <label>
+              <span class="mb-2 block text-xs text-muted">
+                Maximum
+              </span>
+
+              <input
+                type="number"
+                min="0"
+                placeholder="Max"
+                [value]="maxPrice() ?? ''"
+                (input)="setMaxPrice($any($event.target).value)"
+                class="h-11 w-full rounded-xl border border-border bg-white px-3 text-sm outline-none focus:border-primary"
+              />
+            </label>
+
+          </div>
+
+          <!-- Slider -->
+          <label
+            for="price-range"
+            class="mt-6 block text-xs font-semibold text-gray-700"
+          >
+            Prix maximum
+          </label>
+
+          <input
+            id="price-range"
+            type="range"
+            min="0"
+            [max]="maxAvailablePrice()"
+            [value]="sliderValue()"
+            (input)="setSliderMax($any($event.target).value)"
+            class="mt-4 w-full cursor-pointer accent-[#FF6A00]"
+          />
+
+          <div class="mt-2 flex justify-between text-xs text-muted">
+            <span>{{ formatPrice(0) }}</span>
+            <span>{{ formatPrice(maxAvailablePrice()) }}</span>
+          </div>
+
+        </div>
+
+        <!-- Réinitialisation -->
+        <div class="border-t border-border px-5 py-5">
+
+          <button
+            type="button"
+            (click)="clearAll()"
+            class="min-h-11 w-full rounded-xl border border-border bg-white px-4 text-sm font-semibold text-gray-900 transition-colors hover:border-orange-300 hover:text-[#C2410C]"
+          >
+            Réinitialiser les filtres
+          </button>
+
+        </div>
+
+      </aside>
+
+      <!-- ========================================
+           4. CATALOGUE PRODUITS
+           ======================================== -->
+
+      <div id="catalog-results" class="min-w-0 scroll-mt-28">
+
+        <!-- Recherche -->
+        <form
+          (submit)="submitSearch($event)"
+          role="search"
+          class="mb-7 flex overflow-hidden rounded-2xl border border-border bg-white shadow-sm focus-within:border-primary"
+        >
+
+          <label for="catalog-search" class="sr-only">
+            Rechercher un produit
+          </label>
+
+          <input
+            id="catalog-search"
+            type="search"
+            [value]="searchText()"
+            (input)="searchText.set($any($event.target).value)"
+            placeholder="Rechercher un ordinateur, smartphone, marque..."
+            class="min-w-0 flex-1 px-5 py-4 text-sm outline-none placeholder:text-gray-400"
+          />
+
+          <button
+            type="submit"
+            class="m-1.5 rounded-xl bg-primary px-5 text-sm font-bold text-gray-950 transition-colors hover:bg-primary-hover"
+          >
+            Rechercher
+          </button>
+
+        </form>
+
+        <!-- ====================================
+             TOOLBAR
+             ==================================== -->
+
+        <div class="mb-6 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+
+          <div>
+
+            <h2 class="text-2xl font-extrabold tracking-tight text-gray-950">
+              Notre sélection
+            </h2>
+
+            @if (state().status === 'loaded') {
+
+              <p class="mt-2 text-sm text-muted">
+
+                <span class="font-semibold text-gray-950">
+                  {{ resultCount() }}
+                </span>
+
+                produits trouvés
+
+                @if (resultCount() > 0) {
+                  <span class="ml-1">
+                    · {{ resultStart() }}–{{ resultEnd() }} affichés
+                  </span>
+                }
+
+              </p>
+
+            }
+
+          </div>
+
+          <!-- Tri + mode de vue -->
+          <div class="flex flex-wrap items-center gap-3">
+
+            <label for="catalog-sort" class="text-sm font-medium text-gray-600">
+              Trier par
+            </label>
+
+            <select
+              id="catalog-sort"
+              [value]="sortBy()"
+              (change)="setSort($any($event.target).value)"
+              class="h-11 rounded-xl border border-border bg-white px-3 text-sm font-semibold text-gray-900 outline-none focus:border-primary"
+            >
+              <option value="default">Par défaut</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="name-asc">Nom A à Z</option>
+            </select>
+
+            <!-- Mode grille -->
+            <button
+              type="button"
+              (click)="setView('grid')"
+              [attr.aria-pressed]="viewMode() === 'grid'"
+              aria-label="Vue grille"
+              class="flex h-11 w-11 items-center justify-center rounded-xl border border-border transition-colors"
+              [class.bg-orange-50]="viewMode() === 'grid'"
+              [class.text-orange-700]="viewMode() === 'grid'"
+            >
+              <svg
+                aria-hidden="true"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </button>
+
+            <!-- Mode liste -->
+            <button
+              type="button"
+              (click)="setView('list')"
+              [attr.aria-pressed]="viewMode() === 'list'"
+              aria-label="Vue liste"
+              class="flex h-11 w-11 items-center justify-center rounded-xl border border-border transition-colors"
+              [class.bg-orange-50]="viewMode() === 'list'"
+              [class.text-orange-700]="viewMode() === 'list'"
+            >
+              <svg
+                aria-hidden="true"
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h2M3 12h2M3 18h2"/>
+              </svg>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- ====================================
+             FILTRES ACTIFS
+             ==================================== -->
+
+        @if (localFilterCount() > 0) {
+
+          <div class="mb-6 flex flex-wrap items-center gap-2">
+
+            <span class="text-xs font-semibold text-muted">
+              Filtres actifs :
+            </span>
+
+            @for (brand of selectedBrands(); track brand) {
+
+              <button
+                type="button"
+                (click)="toggleBrand(brand)"
+                class="rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-semibold text-[#9A3412]"
+              >
+                {{ brand }} ×
+              </button>
+
+            }
+
+            @if (minPrice() !== null) {
+              <button
+                type="button"
+                (click)="setMinPrice('')"
+                class="rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-[#9A3412]"
+              >
+                Dès {{ formatPrice(minPrice()!) }} ×
+              </button>
+            }
+
+            @if (maxPrice() !== null) {
+              <button
+                type="button"
+                (click)="setMaxPrice('')"
+                class="rounded-full border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-[#9A3412]"
+              >
+                Jusqu'à {{ formatPrice(maxPrice()!) }} ×
+              </button>
+            }
+
+            <button
+              type="button"
+              (click)="resetLocalFilters()"
+              class="px-3 text-xs font-semibold text-gray-600 hover:underline"
+            >
+              Tout effacer
+            </button>
+
+          </div>
+
+        }
+
+        <!-- ====================================
+             LOADING
+             ==================================== -->
+
+        @if (state().status === 'loading') {
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+
+            @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+
+              <div
+                class="overflow-hidden rounded-2xl border border-border bg-white"
+                aria-hidden="true"
+              >
+
+                <div class="aspect-[4/3] animate-pulse bg-surface"></div>
+
+                <div class="space-y-4 p-5">
+                  <div class="h-3 w-1/3 animate-pulse rounded bg-surface"></div>
+                  <div class="h-5 w-4/5 animate-pulse rounded bg-surface"></div>
+                  <div class="h-6 w-1/2 animate-pulse rounded bg-surface"></div>
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        }
+
+        <!-- ====================================
+             ERROR
+             ==================================== -->
+
+        @else if (state().status === 'error') {
+
+          <div
+            role="alert"
+            class="rounded-3xl border border-border bg-surface px-6 py-14 text-center"
+          >
+
+            <h3 class="text-xl font-bold text-gray-950">
+              Impossible de charger les produits
+            </h3>
+
+            <p class="mt-3 text-sm text-muted">
+              Vérifiez votre connexion puis réessayez.
+            </p>
+
+            <button
+              type="button"
+              (click)="retry()"
+              class="mt-6 min-h-11 rounded-xl bg-primary px-6 text-sm font-bold text-gray-950 hover:bg-primary-hover"
+            >
+              Réessayer
+            </button>
+
+          </div>
+
+        }
+
+        <!-- ====================================
+             EMPTY STATE
+             ==================================== -->
+
+        @else if (resultCount() === 0) {
+
+          <div class="rounded-3xl border border-border bg-surface px-6 py-14 text-center">
+
+            <h3 class="text-xl font-bold text-gray-950">
+              Aucun produit trouvé
+            </h3>
+
+            <p class="mt-3 text-sm text-muted">
+              Essayez une autre catégorie, marque ou fourchette de prix.
+            </p>
+
+            <button
+              type="button"
+              (click)="clearAll()"
+              class="mt-6 min-h-11 rounded-xl bg-primary px-6 text-sm font-bold text-gray-950 hover:bg-primary-hover"
+            >
+              Voir tous les produits
+            </button>
+
+          </div>
+
+        }
+
+        <!-- ====================================
+             PRODUCTS LOADED
+             ==================================== -->
+
+        @else {
+
+          <!-- VUE GRILLE -->
+          @if (viewMode() === 'grid') {
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+
+              @for (product of visibleProducts(); track product.id) {
+
+                <a
+                  [routerLink]="['/products', product.id]"
+                  class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-gray-900/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+
+                  <!-- Image -->
+                  <div class="relative flex aspect-[4/3] items-center justify-center bg-[#F7F7F7] p-6">
+
+                    @if (product.mainImageUrl) {
+
+                      <img
+                        [src]="product.mainImageUrl"
+                        [alt]="product.name"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      />
+
+                    } @else {
+
+                      <span class="text-sm text-muted">
+                        Image indisponible
+                      </span>
+
+                    }
+
+                    @if (product.stock <= 0) {
+                      <span class="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-600">
+                        Indisponible
+                      </span>
+                    }
+
+                  </div>
+
+                  <!-- Informations -->
+                  <div class="flex flex-1 flex-col p-5">
+
+                    <p class="text-xs font-bold uppercase tracking-wide text-[#C2410C]">
+                      {{ product.brand }}
+                    </p>
+
+                    <h3 class="mt-3 line-clamp-2 min-h-12 text-sm font-bold leading-6 text-gray-950 group-hover:text-[#C2410C]">
+                      {{ product.name }}
+                    </h3>
+
+                    <div class="mt-auto pt-5">
+
+                      <p class="text-xl font-extrabold tracking-tight text-gray-950">
+                        {{ formatPrice(product.price) }}
+                      </p>
+
+                      @if (product.stock > 0) {
+                        <p class="mt-2 text-xs font-semibold text-green-700">
+                          ● En stock
+                        </p>
+                      }
+
+                      <div class="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold text-gray-950 transition-colors group-hover:border-primary group-hover:bg-primary">
+                        Voir le produit
+                        <span aria-hidden="true">↗</span>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </a>
+
+              }
+
+            </div>
+
+          }
+
+          <!-- VUE LISTE -->
+          @else {
+
+            <div class="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
+
+              @for (product of visibleProducts(); track product.id) {
+
+                <a
+                  [routerLink]="['/products', product.id]"
+                  class="group flex items-center gap-5 p-4 transition-colors hover:bg-surface sm:p-6"
+                >
+
+                  <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-surface p-2 sm:h-32 sm:w-32">
+
+                    @if (product.mainImageUrl) {
+                      <img
+                        [src]="product.mainImageUrl"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-contain"
+                      />
+                    }
+
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+
+                    <p class="text-xs font-bold uppercase text-[#C2410C]">
+                      {{ product.brand }}
+                    </p>
+
+                    <h3 class="mt-2 line-clamp-2 text-sm font-bold text-gray-950 sm:text-base">
+                      {{ product.name }}
+                    </h3>
+
+                    <p class="mt-3 text-lg font-extrabold text-gray-950">
+                      {{ formatPrice(product.price) }}
+                    </p>
+
+                    <p
+                      class="mt-2 text-xs font-semibold"
+                      [class.text-green-700]="product.stock > 0"
+                      [class.text-gray-500]="product.stock <= 0"
+                    >
+                      {{ product.stock > 0 ? 'En stock' : 'Indisponible' }}
+                    </p>
+
+                  </div>
+
+                  <span aria-hidden="true" class="hidden text-2xl text-[#C2410C] sm:block">
+                    →
+                  </span>
+
+                </a>
+
+              }
+
+            </div>
+
+          }
+
+          <!-- ==================================
+               PAGINATION
+               ================================== -->
+
+          @if (totalPages() > 1) {
+
+            <nav
+              aria-label="Pagination du catalogue"
+              class="mt-12 flex flex-wrap items-center justify-center gap-2 border-t border-border pt-8"
+            >
+
+              <button
+                type="button"
+                (click)="goToPage(page() - 1)"
+                [disabled]="page() === 1"
+                class="min-h-11 rounded-xl border border-border bg-white px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                ← Précédent
+              </button>
+
+              @for (number of pageNumbers(); track number) {
+
+                <button
+                  type="button"
+                  (click)="goToPage(number)"
+                  [attr.aria-current]="page() === number ? 'page' : null"
+                  class="flex h-11 w-11 items-center justify-center rounded-xl border text-sm font-bold"
+                  [class.border-primary]="page() === number"
+                  [class.bg-primary]="page() === number"
+                  [class.border-border]="page() !== number"
+                  [class.bg-white]="page() !== number"
+                >
+                  {{ number }}
+                </button>
+
+              }
+
+              <button
+                type="button"
+                (click)="goToPage(page() + 1)"
+                [disabled]="page() === totalPages()"
+                class="min-h-11 rounded-xl border border-border bg-white px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Suivant →
+              </button>
+
+            </nav>
+
+          }
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

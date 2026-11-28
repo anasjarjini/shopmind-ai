@@ -1,0 +1,230 @@
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm shadow-slate-900/5">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:gap-5 lg:px-8">
+    
+   
+<a
+  routerLink="/"
+  (click)="closeMenu()"
+  class="order-1 inline-flex shrink-0 items-center rounded-lg mr-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+  aria-label="ShopMind AI - Aller à l'accueil"
+>
+  <img
+    src="/logo.png"
+    alt=""
+    width="66"
+    height="66"
+    class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+  />
+</a>
+
+
+    <form
+      role="search"
+      class="order-3 flex w-full items-center rounded-xl border border-slate-200 bg-slate-50 transition-colors focus-within:border-primary focus-within:bg-white focus-within:ring-2 focus-within:ring-primary/10 lg:order-2 lg:mx-5 lg:max-w-md lg:flex-1"
+      (submit)="$event.preventDefault(); searchProducts(searchInput.value.trim())"
+    >
+      <label for="product-search" class="sr-only">
+        Rechercher un produit dans le catalogue
+      </label>
+      <svg
+        aria-hidden="true"
+        class="ml-3 h-5 w-5 shrink-0 text-slate-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m16 16 4 4" />
+      </svg>
+      <input
+        #searchInput
+        id="product-search"
+        name="search"
+        type="search"
+        required
+        placeholder="Rechercher un produit..."
+        class="h-11 min-w-0 flex-1 bg-transparent px-3 text-sm text-slate-900 outline-none placeholder:text-slate-400"
+      />
+      <button
+        type="submit"
+        class="mr-1.5 inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        aria-label="Lancer la recherche"
+      >
+        <span class="hidden sm:inline">Rechercher</span>
+        <svg
+          aria-hidden="true"
+          class="h-5 w-5 sm:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg>
+      </button>
+    </form>
+
+    <button
+      type="button"
+      class="order-2 ml-auto inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+      aria-controls="navigation-mobile"
+      (click)="menuOpen.update(open => !open)"
+    >
+      @if (menuOpen()) {
+        <svg
+          aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M6 6 18 18M18 6 6 18" />
+        </svg>
+      } @else {
+        <svg
+          aria-hidden="true"
+          class="h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      }
+    </button>
+
+    <nav
+      class="order-3 hidden shrink-0 items-center gap-1 lg:flex"
+      aria-label="Navigation principale"
+    >
+      <a
+        routerLink="/products"
+        routerLinkActive="bg-primary/10 font-semibold text-primary"
+        ariaCurrentWhenActive="page"
+        class="rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        Produits
+      </a>
+      <a
+        routerLink="/best-seller"
+        routerLinkActive="bg-primary/10 font-semibold text-primary"
+        ariaCurrentWhenActive="page"
+        class="whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        Meilleures ventes
+      </a>
+      <a
+        routerLink="/contact"
+        routerLinkActive="bg-primary/10 font-semibold text-primary"
+        ariaCurrentWhenActive="page"
+        class="rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        Contact
+      </a>
+      <button
+        type="button"
+        (click)="openCart()"
+        class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        aria-label="Consulter mon panier"
+      >
+        <svg
+          aria-hidden="true"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 9H6" />
+          <circle cx="10" cy="20" r="1" />
+          <circle cx="18" cy="20" r="1" />
+        </svg>
+        <span>Panier</span>
+      </button>
+      <a
+        [routerLink]="auth.isLoggedIn() ? '/profile' : '/auth/login'"
+        [attr.aria-label]="auth.isLoggedIn() ? 'Ouvrir mon compte' : 'Se connecter'"
+        class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <svg
+          aria-hidden="true"
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+        <span>{{ auth.isLoggedIn() ? 'Mon compte' : 'Connexion' }}</span>
+      </a>
+    </nav>
+  </div>
+
+  @if (menuOpen()) {
+    <nav
+      id="navigation-mobile"
+      class="border-t border-slate-200 bg-white px-4 py-3 shadow-lg lg:hidden"
+      aria-label="Navigation mobile"
+    >
+      <div class="mx-auto flex max-w-7xl flex-col gap-1 sm:px-2">
+        <a
+          routerLink="/products"
+          routerLinkActive="bg-primary/10 font-semibold text-primary"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          class="flex min-h-11 items-center rounded-lg px-4 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Produits
+        </a>
+        <a
+          routerLink="/best-seller"
+          routerLinkActive="bg-primary/10 font-semibold text-primary"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          class="flex min-h-11 items-center rounded-lg px-4 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Meilleures ventes
+        </a>
+        <a
+          routerLink="/contact"
+          routerLinkActive="bg-primary/10 font-semibold text-primary"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+          class="flex min-h-11 items-center rounded-lg px-4 text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Contact
+        </a>
+        <button
+          type="button"
+          (click)="openCart()"
+          class="flex min-h-11 items-center rounded-lg px-4 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          Panier
+        </button>
+        <a
+          [routerLink]="auth.isLoggedIn() ? '/profile' : '/auth/login'"
+          (click)="closeMenu()"
+          class="flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          {{ auth.isLoggedIn() ? 'Mon compte' : 'Se connecter' }}
+        </a>
+      </div>
+    </nav>
+  }
+</header>

@@ -1,0 +1,604 @@
+<div class="bg-background">
+  <section
+    aria-labelledby="hero-title"
+    class="mx-auto max-w-7xl pt-5 sm:pt-8"
+  >
+
+    <div class="relative flex flex-col overflow-hidden rounded-2xl bg-white lg:min-h-[460px] lg:rounded-3xl xl:min-h-[500px]">
+
+      <img
+        src="/hero-removebg-preview.png"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        decoding="async"
+        class="order-2 block aspect-[16/9] w-full object-cover sm:aspect-[21/9] sm:object-right lg:absolute lg:inset-0 lg:h-full lg:w-full lg:object-cover lg:object-center"
+      />
+
+      <div class="relative z-10 order-1 flex flex-col items-start justify-center px-6 pb-8 pt-10 sm:px-10 sm:pt-12 lg:min-h-[460px] lg:max-w-[54%] lg:px-14 lg:py-16 xl:min-h-[500px]">
+
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2">
+
+          <svg
+            aria-hidden="true"
+            class="h-4 w-4 text-[#C2410C]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7Z"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-orange-800"
+          >
+            Shopping intelligent
+          </span>
+
+        </div>
+
+        <!-- Titre principal -->
+        <h1
+          id="hero-title"
+          class="max-w-xl text-4xl font-extrabold leading-[1.12] tracking-tight text-gray-950 sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem]"
+        >
+          La technologie qui
+
+          <span class="block text-[#C2410C]">
+            vous ressemble.
+          </span>
+        </h1>
+
+        <!-- Description -->
+        <p
+          class="mt-5 max-w-md text-base leading-7 text-gray-600 sm:text-lg sm:leading-8"
+        >
+          Découvrez des ordinateurs, smartphones et accessoires
+          adaptés à vos besoins, avec des recommandations
+          intelligentes grâce à ShopMind AI.
+        </p>
+
+        <!-- Actions -->
+        <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+
+          <!-- Bouton principal -->
+          <a
+            routerLink="/products"
+            class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-gray-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            Explorer les produits
+
+            <svg
+              aria-hidden="true"
+              class="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+
+          <!-- Bouton secondaire -->
+          <a
+            href="#selection"
+            class="inline-flex min-h-12 items-center justify-center rounded-xl border border-gray-300 bg-white/90 px-6 py-3 text-sm font-semibold text-gray-800 transition-all duration-200 hover:border-gray-400 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            Découvrir la sélection
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+<section aria-labelledby="categories-title" class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+
+  <!-- HEADER -->
+  <div class="mb-8 flex flex-col gap-5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+
+    <div class="max-w-2xl">
+
+      <div class="mb-3 flex items-center gap-3">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2410C]">
+          Découvrez nos univers
+        </p>
+      </div>
+
+      <h2 id="categories-title" class="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl lg:text-[2rem]">
+        Explorez nos catégories
+      </h2>
+
+      <p class="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base" >
+        Ordinateurs, smartphones, accessoires et bien plus.
+        Trouvez rapidement ce qui vous correspond.
+      </p>
+
+    </div>
+
+    <!-- Tous les produits -->
+    <a
+      routerLink="/products"
+      class="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-lg px-3 text-sm font-semibold text-[#C2410C] transition-colors duration-200 hover:bg-orange-50 hover:text-[#9A3412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:self-auto"
+    >
+      Voir tout le catalogue
+
+      <svg
+        aria-hidden="true"
+        class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+
+    </a>
+
+  </div>
+
+  <!-- CATEGORIES GRID -->
+  <div
+    class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5"
+  >
+
+    @for (category of categories; track category.id) {
+
+      <!-- CATEGORY CARD -->
+      <a
+        routerLink="/products"
+        [queryParams]="{ categoryId: category.id }"
+        [attr.aria-label]="'Explorer la catégorie ' + category.name"
+        class="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#EAEAEA] bg-white p-2 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none sm:p-2.5"
+      >
+
+        <!-- IMAGE CONTAINER -->
+        <div
+          class="relative flex aspect-[5/4] w-full items-center justify-center overflow-hidden rounded-[0.9rem] bg-[#F7F7F7] p-3 sm:p-4 lg:p-5"
+        >
+
+          <!-- Décoration discrète -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-gray-100/40"
+          ></div>
+
+          <!-- Image réelle de la catégorie -->
+          <img
+            [src]="category.image"
+            alt=""
+            width="320"
+            height="256"
+            loading="lazy"
+            decoding="async"
+            class="relative z-10 h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+          />
+
+        </div>
+
+        <!-- CATEGORY CONTENT -->
+        <div
+          class="flex flex-1 flex-col justify-between gap-3 px-2 pb-3 pt-4 sm:px-3 sm:pb-4"
+        >
+
+          <!-- Nom -->
+          <h3
+            class="text-sm font-bold leading-snug tracking-tight text-gray-900 transition-colors duration-200 group-hover:text-[#C2410C] sm:text-[15px]"
+          >
+            {{ category.name }}
+          </h3>
+
+          <!-- Explorer -->
+          <div
+            class="flex items-center justify-between gap-2"
+          >
+
+            <span
+              class="text-xs font-medium text-gray-500 transition-colors duration-200 group-hover:text-[#C2410C]"
+            >
+              Explorer
+            </span>
+
+            <!-- Flèche -->
+            <span
+              aria-hidden="true"
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-gray-950"
+            >
+              <svg
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M8 7h9v9"/>
+              </svg>
+            </span>
+
+          </div>
+
+        </div>
+
+      </a>
+
+    }
+
+  </div>
+
+</section>
+
+
+
+  <div id="selection" class="mx-auto max-w-7xl scroll-mt-28 px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8">
+    <div class="space-y-4 sm:space-y-8">
+      @for (section of sections(); track section.id) {
+        <section [attr.aria-labelledby]="'category-' + section.id" class=" pb-4" >
+          <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+
+            <div class="max-w-2xl">
+              <!-- Titre -->
+              <h2
+                [id]="'category-' + section.id"
+                class="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl"
+              >
+                {{ section.title }}
+              </h2>
+
+              <!-- Sous-titre -->
+              <p
+                class="mt-2 text-sm leading-6 text-muted sm:text-base"
+              >
+                {{ section.subtitle }}
+              </p>
+
+            </div>
+
+            <!-- Voir tous les produits de la catégorie -->
+            <a
+              routerLink="/products"
+              [queryParams]="{ categoryId: section.id }"
+              class="group inline-flex min-h-11 items-center gap-2 self-start rounded-lg px-3 text-sm font-semibold text-[#C2410C] transition-colors hover:bg-orange-50 hover:text-[#9A3412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:self-auto"
+            >
+              Voir tout
+
+              <svg
+                aria-hidden="true"
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+
+          </div>
+
+          @if (section.status === 'loading') {
+
+            <p class="sr-only" role="status">
+              Chargement de {{ section.title }}…
+            </p>
+
+            <div
+              class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              aria-hidden="true"
+            >
+
+              @for (skeleton of skeletonCards; track skeleton) {
+
+                <!-- Skeleton d'une carte -->
+                <div class="overflow-hidden rounded-2xl border border-border bg-white" >
+
+                  <!-- Skeleton image -->
+                  <div
+                    class="aspect-[4/3] animate-pulse bg-surface"
+                  ></div>
+
+                  <!-- Skeleton informations -->
+                  <div class="space-y-4 p-5">
+
+                    <div
+                      class="h-3 w-1/4 animate-pulse rounded bg-surface"
+                    ></div>
+
+                    <div class="space-y-2">
+                      <div
+                        class="h-4 w-full animate-pulse rounded bg-surface"
+                      ></div>
+
+                      <div
+                        class="h-4 w-3/4 animate-pulse rounded bg-surface"
+                      ></div>
+                    </div>
+
+                    <div
+                      class="h-6 w-1/3 animate-pulse rounded bg-surface"
+                    ></div>
+
+                    <div
+                      class="h-11 animate-pulse rounded-xl bg-surface"
+                    ></div>
+
+                  </div>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+
+          @else if (section.status === 'error') {
+            <div class="rounded-2xl border border-red-100 bg-red-50 px-6 py-10 text-center" role="alert">
+              <div
+                class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-700"
+                aria-hidden="true"
+              >
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v6M12 17h.01" />
+                </svg>
+              </div>
+
+              <p class="font-semibold text-gray-900">
+                Impossible de charger cette sélection.
+              </p>
+
+              <p class="mt-2 text-sm text-gray-600">
+                Vérifiez votre connexion puis réessayez.
+              </p>
+
+              <button
+                type="button"
+                (click)="retrySection(section.id)"
+                class="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-2 text-sm font-semibold text-gray-950 transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Réessayer
+              </button>
+
+            </div>
+
+          }
+
+          @else if (section.products.length === 0) {
+
+            <div class="rounded-2xl border border-border bg-surface px-6 py-12 text-center">
+              <p class="text-sm font-medium text-gray-700">
+                Aucun produit disponible dans cette catégorie
+                pour le moment.
+              </p>
+            </div>
+
+          }
+
+          @else {
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              @for ( product of section.products; track product.id) {
+                <app-product-card [product]="product" [priority]="false"/>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </div>
+
+<section aria-labelledby="collections-title" class="mx-auto max-w-7xl pb-6 px-4 sm:px-6 lg:px-8">
+
+  <div class="mb-8 max-w-2xl">
+    <p
+      class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C2410C]"
+    >
+      Explorez davantage
+    </p>
+    <h2
+      id="collections-title"
+      class="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl"
+    >
+      Complétez votre setup
+    </h2>
+
+    <p class="mt-3 text-sm leading-7 text-muted sm:text-base">
+      Découvrez nos moniteurs et composants pour créer
+      un environnement adapté à vos besoins.
+    </p>
+
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <a
+      routerLink="/products"
+      [queryParams]="{ categoryId: 6 }"
+      class="group flex flex-col overflow-hidden rounded-3xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_16px_40px_rgba(0,0,0,0.07)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none"
+    >
+
+      <!-- Image -->
+      <div
+        class="relative aspect-[16/10] overflow-hidden bg-[#F5F5F5]"
+      >
+
+        <img
+          src="/m.jpg"
+          alt=""
+          width="800"
+          height="500"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+        />
+
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-1 flex-col p-6 sm:p-8">
+
+        <!-- Eyebrow -->
+        <span
+          class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C]"
+        >
+          Votre espace de travail
+        </span>
+
+        <!-- Title -->
+        <h3
+          class="mt-3 text-2xl font-extrabold tracking-tight text-gray-950 sm:text-[1.75rem]"
+        >
+          Un nouvel horizon.
+        </h3>
+
+        <!-- Description -->
+        <p class="mt-3 max-w-md text-sm leading-7 text-gray-600">
+          Explorez notre sélection de moniteurs pour
+          travailler, créer et profiter de vos contenus
+          dans les meilleures conditions.
+        </p>
+
+        <!-- Link -->
+        <div class="mt-auto flex items-center justify-between pt-6">
+
+          <span
+            class="text-sm font-bold text-[#C2410C]"
+          >
+            Explorer les moniteurs
+          </span>
+
+          <span
+            aria-hidden="true"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-[#C2410C] transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-gray-950"
+          >
+            <svg
+              class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M8 7h9v9"/>
+            </svg>
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+
+    <a
+      routerLink="/products"
+      [queryParams]="{ categoryId: 5 }"
+      class="group flex flex-col overflow-hidden rounded-3xl border border-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_16px_40px_rgba(0,0,0,0.07)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none"
+    >
+
+      <!-- Image -->
+      <div class="relative aspect-[16/10] overflow-hidden bg-[#F5F5F5]" >
+
+        <img
+          src="/c.jpg"
+          alt=""
+          width="800"
+          height="500"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
+        />
+
+      </div>
+
+      <!-- Content -->
+      <div class="flex flex-1 flex-col p-6 sm:p-8">
+
+        <!-- Eyebrow -->
+        <span
+          class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C]"
+        >
+          Performance & Hardware
+        </span>
+
+        <!-- Title -->
+        <h3
+          class="mt-3 text-2xl font-extrabold tracking-tight text-gray-950 sm:text-[1.75rem]"
+        >
+          Passez au niveau supérieur.
+        </h3>
+
+        <!-- Description -->
+        <p class="mt-3 max-w-md text-sm leading-7 text-gray-600">
+          Découvrez nos processeurs, cartes graphiques,
+          mémoires et composants pour faire évoluer
+          votre ordinateur.
+        </p>
+
+        <!-- Link -->
+        <div class="mt-auto flex items-center justify-between pt-6">
+
+          <span
+            class="text-sm font-bold text-[#C2410C]"
+          >
+            Explorer les composants
+          </span>
+
+          <span
+            aria-hidden="true"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-[#C2410C] transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-gray-950"
+          >
+            <svg
+              class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 17 17 7M8 7h9v9"/>
+            </svg>
+          </span>
+
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
+
+
+
+<!-- BANNIÈRE SHOPMIND — PLEINE LARGEUR -->
+
+
+</div>

@@ -40,7 +40,7 @@ public class ProductController {
 
         @GetMapping("/{id}/recommendations")
         public ResponseEntity<List<RecommendedProductResponse>>
-        getRecommendations(@PathVariable Long id,@RequestParam(defaultValue = "5") int limit,@RequestParam(defaultValue = "true")boolean sameCategory) {
+        getRecommendations(@PathVariable Long id,@RequestParam(defaultValue = "6") int limit,@RequestParam(defaultValue = "true")boolean sameCategory) {
 
             return ResponseEntity.ok(
                 productRecommendationService.getRecommendations(id,limit,sameCategory)
