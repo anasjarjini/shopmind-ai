@@ -1,0 +1,109 @@
+<div class="rounded-xl border border-border bg-surface/60 p-4 sm:p-5">
+  <div class="mb-4 flex items-center justify-between gap-2">
+    <p class="text-xs font-bold uppercase tracking-wider text-gray-700">
+      Card details
+    </p>
+    <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
+      <span class="rounded border border-border bg-white px-2 py-0.5">VISA</span>
+      <span class="rounded border border-border bg-white px-2 py-0.5">Mastercard</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" autocomplete="off" novalidate class="space-y-3.5">
+    <!-- Card number -->
+    <div>
+      <label for="pay-field-num" class="mb-1 block text-xs font-medium text-gray-700">
+        Card number (16 digits)
+      </label>
+      <input
+        id="pay-field-num"
+        name="pay_field_num"
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength="19"
+        formControlName="cardNumber"
+        (input)="onCardNumberInput($event)"
+        placeholder="0000 0000 0000 0000"
+        [class.border-red-400]="cardNumber.invalid && cardNumber.touched"
+        class="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 font-mono text-sm text-gray-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+      />
+      @if (cardNumber.hasError('required') && cardNumber.touched) {
+        <p class="mt-1 text-xs text-red-600">Card number is required.</p>
+      } @else if (cardNumber.hasError('cardDigits') && cardNumber.touched) {
+        <p class="mt-1 text-xs text-red-600">Please enter exactly 16 digits.</p>
+      }
+    </div>
+
+    <!-- Cardholder -->
+    <div>
+      <label for="pay-field-name" class="mb-1 block text-xs font-medium text-gray-700">
+        Name on card
+      </label>
+      <input
+        id="pay-field-name"
+        name="pay_field_name"
+        type="text"
+        autocomplete="one-time-code"
+        formControlName="cardHolder"
+        placeholder="FULL NAME"
+        [class.border-red-400]="cardHolder.invalid && cardHolder.touched"
+        class="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+      />
+      @if (cardHolder.invalid && cardHolder.touched) {
+        <p class="mt-1 text-xs text-red-600">Cardholder name is required.</p>
+      }
+    </div>
+
+    <!-- Expiration + CVV -->
+    <div class="grid grid-cols-2 gap-3.5">
+      <div>
+        <label for="pay-field-exp" class="mb-1 block text-xs font-medium text-gray-700">
+          Expiry (MM/YY)
+        </label>
+        <input
+          id="pay-field-exp"
+          name="pay_field_exp"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="5"
+          formControlName="expiry"
+          (input)="onExpiryInput($event)"
+          placeholder="MM/YY"
+          [class.border-red-400]="expiry.invalid && expiry.touched"
+          class="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 font-mono text-sm text-gray-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+        />
+        @if (expiry.hasError('required') && expiry.touched) {
+          <p class="mt-1 text-xs text-red-600">Expiry date is required.</p>
+        } @else if (expiry.hasError('expiryFormat') && expiry.touched) {
+          <p class="mt-1 text-xs text-red-600">Required format: 4 digits (MM/YY).</p>
+        }
+      </div>
+
+      <div>
+        <label for="pay-field-sec" class="mb-1 block text-xs font-medium text-gray-700">
+          CVV (3 or 4 digits)
+        </label>
+        <input
+          id="pay-field-sec"
+          name="pay_field_sec"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="4"
+          formControlName="cvv"
+          (input)="onCvvInput($event)"
+          placeholder="3 or 4 digits"
+          [class.border-red-400]="cvv.invalid && cvv.touched"
+          class="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 font-mono text-sm text-gray-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+        />
+        @if (cvv.hasError('required') && cvv.touched) {
+          <p class="mt-1 text-xs text-red-600">CVV is required.</p>
+        } @else if (cvv.hasError('pattern') && cvv.touched) {
+          <p class="mt-1 text-xs text-red-600">3 or 4 digits required.</p>
+        }
+      </div>
+    </div>
+  </form>
+</div>

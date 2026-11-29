@@ -1,0 +1,222 @@
+<div class="bg-surface min-h-[calc(100vh-12rem)] py-8 sm:py-12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-muted">
+      <a routerLink="/" class="transition-colors hover:text-primary">Home</a>
+      <span aria-hidden="true">/</span>
+      <a routerLink="/cart" class="transition-colors hover:text-primary">My Cart</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-gray-900">Checkout</span>
+    </nav>
+
+    <div class="mb-8">
+      <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+        Complete your order
+      </h1>
+      <p class="mt-1 text-sm text-muted">
+        Verify your shipping address and choose your payment method.
+      </p>
+    </div>
+
+    @if (cartService.cart().items.length === 0 && !cartService.loading()) {
+      <div class="rounded-2xl border border-border bg-white p-10 text-center shadow-sm">
+        <p class="text-base font-bold text-gray-900">Your cart is empty.</p>
+        <p class="mt-1 text-sm text-muted">Add at least one item before placing an order.</p>
+        <a
+          routerLink="/products"
+          class="mt-5 inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
+        >
+          Explore products
+        </a>
+      </div>
+    } @else {
+      <div class="grid items-start gap-6 lg:grid-cols-12">
+
+        <!-- Shipping + Payment Form -->
+        <div class="space-y-6 lg:col-span-7">
+          <div class="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+            <h2 class="border-b border-border pb-4 text-lg font-bold text-gray-900">
+              1. Shipping address
+            </h2>
+
+            <form [formGroup]="shippingForm" class="mt-5 space-y-4">
+              <div>
+                <label for="checkout-name" class="mb-1.5 block text-sm font-medium text-gray-700">
+                  Full name <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="checkout-name"
+                  type="text"
+                  formControlName="fullName"
+                  placeholder="First and last name"
+                  class="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-gray-900 placeholder:text-slate-600 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+                @if (fullName.invalid && fullName.touched) {
+                  <p class="mt-1 text-xs text-red-600">Full name is required.</p>
+                }
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="checkout-phone" class="mb-1.5 block text-sm font-medium text-gray-700">
+                    Phone <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="checkout-phone"
+                    type="tel"
+                    formControlName="phone"
+                    placeholder="+212 6 00 00 00 00"
+                    class="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-gray-900 placeholder:text-slate-600 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                  @if (phone.invalid && phone.touched) {
+                    <p class="mt-1 text-xs text-red-600">Phone number is required.</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="checkout-city" class="mb-1.5 block text-sm font-medium text-gray-700">
+                    City <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="checkout-city"
+                    type="text"
+                    formControlName="city"
+                    placeholder="Casablanca, Rabat..."
+                    class="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-gray-900 placeholder:text-slate-600 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                  @if (city.invalid && city.touched) {
+                    <p class="mt-1 text-xs text-red-600">City is required.</p>
+                  }
+                </div>
+              </div>
+
+              <div>
+                <label for="checkout-address" class="mb-1.5 block text-sm font-medium text-gray-700">
+                  Full address <span class="text-red-500">*</span>
+                </label>
+                <textarea
+                  id="checkout-address"
+                  rows="3"
+                  formControlName="address"
+                  placeholder="Street number, street name, apartment..."
+                  class="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-gray-900 placeholder:text-slate-600 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                ></textarea>
+                @if (address.invalid && address.touched) {
+                  <p class="mt-1 text-xs text-red-600">Address is required.</p>
+                }
+              </div>
+            </form>
+          </div>
+
+          <!-- Payment -->
+          <div class="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+            <h2 class="border-b border-border pb-4 text-lg font-bold text-gray-900">
+              2. Payment method
+            </h2>
+
+            <div class="mt-5 space-y-3">
+              <button
+                type="button"
+                (click)="paymentChoice.set('MOCK_SUCCESS')"
+                [class]="paymentChoice() === 'MOCK_SUCCESS'
+                  ? 'border-primary bg-orange-50/60'
+                  : 'border-border bg-surface/50 hover:bg-surface'"
+                class="flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-all"
+              >
+                <span
+                  class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
+                  [class]="paymentChoice() === 'MOCK_SUCCESS' ? 'border-primary bg-primary' : 'border-gray-400 bg-white'"
+                >
+                  @if (paymentChoice() === 'MOCK_SUCCESS') {
+                    <span class="h-2 w-2 rounded-full bg-white"></span>
+                  }
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-gray-900">Pay now by card</p>
+                  <p class="mt-0.5 text-xs text-slate-600">
+                    Enter a test card (16 digits, MM/YY, CVV) to confirm payment.
+                  </p>
+                </div>
+              </button>
+
+              @if (paymentChoice() === 'MOCK_SUCCESS') {
+                <app-payment-card-form (validChange)="cardValid.set($event)" />
+              }
+
+              <button
+                type="button"
+                (click)="paymentChoice.set('PAY_LATER')"
+                [class]="paymentChoice() === 'PAY_LATER'
+                  ? 'border-primary bg-orange-50/60'
+                  : 'border-border bg-surface/50 hover:bg-surface'"
+                class="flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-all"
+              >
+                <span
+                  class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
+                  [class]="paymentChoice() === 'PAY_LATER' ? 'border-primary bg-primary' : 'border-gray-400 bg-white'"
+                >
+                  @if (paymentChoice() === 'PAY_LATER') {
+                    <span class="h-2 w-2 rounded-full bg-white"></span>
+                  }
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-gray-900">Create order (Pending)</p>
+                  <p class="mt-0.5 text-xs text-slate-600">
+                    Keeps the order in <strong>PENDING</strong> status — you can pay or cancel it from My Orders.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <aside class="rounded-2xl border border-border bg-white p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-5">
+          <h2 class="border-b border-border pb-4 text-lg font-bold text-gray-900">
+            Your order
+          </h2>
+
+          <ul class="mt-4 divide-y divide-border">
+            @for (item of cartService.cart().items; track item.productId) {
+              <li class="flex items-center justify-between gap-3 py-3 text-sm">
+                <div class="min-w-0 flex-1">
+                  <p class="truncate font-semibold text-gray-900">{{ item.name }}</p>
+                  <p class="text-xs text-muted">Qty: {{ item.quantity }} × {{ formatPrice(item.unitPrice) }}</p>
+                </div>
+                <span class="font-bold text-gray-900">{{ formatPrice(item.subtotal) }}</span>
+              </li>
+            }
+          </ul>
+
+          <dl class="mt-4 space-y-2 border-t border-border pt-4 text-sm">
+            <div class="flex justify-between text-gray-600">
+              <dt>Shipping</dt>
+              <dd class="font-semibold text-green-700">Free</dd>
+            </div>
+            <div class="flex justify-between pt-2 text-base font-extrabold text-gray-900">
+              <dt>Total to pay</dt>
+              <dd class="text-primary">{{ formatPrice(cartService.cart().total) }}</dd>
+            </div>
+          </dl>
+
+          <button
+            type="button"
+            (click)="placeOrder()"
+            [disabled]="submitting() || shippingForm.invalid || (paymentChoice() === 'MOCK_SUCCESS' && !cardValid())"
+            class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            @if (submitting()) {
+              Processing…
+            } @else if (paymentChoice() === 'MOCK_SUCCESS') {
+              Confirm and pay
+            } @else {
+              Place order
+            }
+          </button>
+        </aside>
+
+      </div>
+    }
+
+  </div>
+</div>
