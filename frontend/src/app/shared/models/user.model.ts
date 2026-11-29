@@ -25,3 +25,15 @@ export interface RegisterRequest {
   email: string;
   password: string;
 }
+
+export interface UpdateProfileRequest {
+  fullName: string;
+  phone?: string | null;
+  city?: string | null;
+  address?: string | null;
+}
+
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
