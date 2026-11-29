@@ -6,6 +6,10 @@ import { formatPrice } from '../../../../shared/utils/format-price';
 
 import {ProductDetails as ProductDetailsModel,RecommendedProduct,} from '../../../../shared/models/product.model';
 import { ProductCardComponent } from '../../../../shared/components/product-card/product-card';
+import { AuthModalService } from '../../../../core/services/auth-modal.service';
+import { NotificationService } from '../../../../core/services/notification.service';
+import { AuthService } from '../../../auth/services/auth.service';
+import { CartService } from '../../../cart/services/cart.service';
 import { ProductService } from '../../services/product.service';
 
 @Component({
@@ -17,6 +21,10 @@ import { ProductService } from '../../services/product.service';
 export class ProductDetails {
   private readonly route = inject(ActivatedRoute);
   private readonly productService = inject(ProductService);
+  private readonly cartService = inject(CartService);
+  private readonly authService = inject(AuthService);
+  private readonly authModal = inject(AuthModalService);
+  private readonly notification = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
   private currentId: number | null = null;
@@ -24,6 +32,11 @@ export class ProductDetails {
   // Produit et état de chargement
   readonly product = signal<ProductDetailsModel | null>(null);
   readonly status = signal<'loading' | 'loaded' | 'error'>('loading');
+
+  // Panier
+  readonly quantity = signal(1);
+  readonly addingToCart = signal(false);
+  readonly addedToCart = signal(false);
 
   // Galerie photos
   readonly selectedImageIndex = signal(0);
@@ -75,6 +88,8 @@ export class ProductDetails {
 
           this.selectedImageIndex.set(0);
           this.imageUnavailable.set(false);
+          this.quantity.set(1);
+          this.addedToCart.set(false);
 
           this.recommendations.set([]);
           this.recommendationsStatus.set(id === null ? 'error' : 'loading');
@@ -243,5 +258,38 @@ export class ProductDetails {
           this.recommendationsStatus.set('error');
         },
       });
+  }
+
+  decreaseQuantity(): void {
+    this.quantity.update((q) => Math.max(1, q - 1));
+  }
+
+  increaseQuantity(): void {
+    const max = Math.min(99, this.product()?.stock ?? 1);
+    this.quantity.update((q) => Math.min(max, q + 1));
+  }
+
+  addToCart(): void {
+    const current = this.product();
+    if (!current || current.stock <= 0 || this.addingToCart()) {
+      return;
+    }
+
+    if (!this.authService.isLoggedIn()) {
+      this.notification.info('Please sign in to add this product to your cart.');
+      this.authModal.open('login');
+      return;
+    }
+
+    this.addingToCart.set(true);
+    this.cartService.addItem(current.id, this.quantity()).subscribe({
+      next: () => {
+        this.addingToCart.set(false);
+        this.addedToCart.set(true);
+      },
+      error: () => {
+        this.addingToCart.set(false);
+      },
+    });
   }
 }

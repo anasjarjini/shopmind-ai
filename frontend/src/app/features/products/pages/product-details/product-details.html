@@ -14,7 +14,7 @@
     <div
       class="grid animate-pulse gap-10 lg:grid-cols-2"
       role="status"
-      aria-label="Chargement du produit"
+      aria-label="Loading product"
     >
 
       <div>
@@ -49,11 +49,11 @@
     >
 
       <h1 class="text-2xl font-bold text-gray-950">
-        Produit indisponible
+        Product unavailable
       </h1>
 
       <p class="mt-3 text-sm text-muted">
-        Nous n'avons pas pu charger cette fiche produit.
+        We could not load this product page.
       </p>
 
       <div class="mt-6 flex flex-wrap justify-center gap-3">
@@ -63,14 +63,14 @@
           (click)="retry()"
           class="min-h-11 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-gray-950 transition-colors hover:bg-primary-hover"
         >
-          Réessayer
+          Retry
         </button>
 
         <a
           routerLink="/products"
           class="inline-flex min-h-11 items-center rounded-xl border border-border bg-white px-6 py-3 text-sm font-semibold text-gray-900 hover:bg-surface"
         >
-          Retour au catalogue
+          Back to catalog
         </a>
 
       </div>
@@ -85,20 +85,20 @@
 
   @else {
 
-    <!-- FIL D'ARIANE -->
+    <!-- BREADCRUMB -->
     <nav
-      aria-label="Fil d'Ariane"
+      aria-label="Breadcrumb"
       class="mb-8 flex flex-wrap items-center gap-2 text-sm text-muted"
     >
 
       <a routerLink="/" class="hover:text-[#C2410C]">
-        Accueil
+        Home
       </a>
 
       <span aria-hidden="true">/</span>
 
       <a routerLink="/products" class="hover:text-[#C2410C]">
-        Produits
+        Products
       </a>
 
       @if (product()!.categoryName) {
@@ -159,7 +159,7 @@
             } @else {
 
               <p class="text-sm text-muted">
-                Image indisponible
+                Image unavailable
               </p>
 
             }
@@ -167,7 +167,7 @@
           } @else {
 
             <p class="text-sm text-muted">
-              Aucune image disponible
+              No image available
             </p>
 
           }
@@ -178,7 +178,7 @@
             <button
               type="button"
               (click)="previousImage()"
-              aria-label="Photo précédente"
+              aria-label="Previous photo"
               class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/95 text-gray-900 shadow-sm transition-colors hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-primary"
             >
               <svg
@@ -196,7 +196,7 @@
             <button
               type="button"
               (click)="nextImage()"
-              aria-label="Photo suivante"
+              aria-label="Next photo"
               class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/95 text-gray-900 shadow-sm transition-colors hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-primary"
             >
               <svg
@@ -221,7 +221,7 @@
           <div
             class="mt-4 grid grid-cols-2 gap-4"
             role="group"
-            aria-label="Autres photos du produit"
+            aria-label="Other product photos"
           >
 
             @for (
@@ -232,7 +232,7 @@
               <button
                 type="button"
                 (click)="selectImage(item.index)"
-                [attr.aria-label]="'Afficher la photo ' + (item.index + 1)"
+                [attr.aria-label]="'Show photo ' + (item.index + 1)"
                 class="group flex aspect-[5/3] items-center justify-center overflow-hidden rounded-2xl border border-border bg-[#F7F7F7] p-4 transition-all duration-200 hover:border-orange-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
 
@@ -253,7 +253,7 @@
           <!-- IMAGE COUNTER -->
           <p class="mt-3 text-center text-xs text-muted">
             Photo {{ selectedImageIndex() + 1 }}
-            sur {{ images().length }}
+            of {{ images().length }}
           </p>
 
         }
@@ -301,7 +301,7 @@
           <p
             class="text-xs font-semibold uppercase tracking-wide text-muted"
           >
-            Prix du produit
+            Product price
           </p>
 
           <p
@@ -323,7 +323,7 @@
                   class="h-2 w-2 rounded-full bg-green-600"
                 ></span>
 
-                En stock
+                In stock
               </span>
 
             } @else {
@@ -336,7 +336,7 @@
                   class="h-2 w-2 rounded-full bg-red-600"
                 ></span>
 
-                Indisponible
+                Out of stock
               </span>
 
             }
@@ -345,15 +345,80 @@
 
         </div>
 
-        <!-- CONTINUE SHOPPING -->
-        <div class="mt-8 pt-6">
+        <!-- ADD TO CART + CONTINUE -->
+        <div class="mt-8 space-y-4 border-t border-border pt-6">
+
+          @if (product()!.stock > 0) {
+            <div class="flex flex-wrap items-center gap-4">
+              <!-- Quantity selector -->
+              <div class="inline-flex h-12 items-center rounded-xl border border-border bg-white">
+                <button
+                  type="button"
+                  (click)="decreaseQuantity()"
+                  [disabled]="quantity() <= 1"
+                  aria-label="Decrease quantity"
+                  class="flex h-full w-11 items-center justify-center rounded-l-xl text-lg font-semibold text-gray-700 transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  −
+                </button>
+                <span class="min-w-10 text-center text-sm font-bold text-gray-900" aria-live="polite">
+                  {{ quantity() }}
+                </span>
+                <button
+                  type="button"
+                  (click)="increaseQuantity()"
+                  [disabled]="quantity() >= product()!.stock || quantity() >= 99"
+                  aria-label="Increase quantity"
+                  class="flex h-full w-11 items-center justify-center rounded-r-xl text-lg font-semibold text-gray-700 transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  +
+                </button>
+              </div>
+
+              <!-- Add to Cart button -->
+              <button
+                type="button"
+                (click)="addToCart()"
+                [disabled]="addingToCart()"
+                class="inline-flex h-12 flex-1 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 9H6" />
+                  <circle cx="10" cy="20" r="1" />
+                  <circle cx="18" cy="20" r="1" />
+                </svg>
+                @if (addingToCart()) {
+                  Adding…
+                } @else {
+                  Add to cart
+                }
+              </button>
+            </div>
+
+            @if (addedToCart()) {
+              <div class="flex items-center justify-between rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                <span class="font-medium">✓ Product added to your cart.</span>
+                <a routerLink="/cart" class="font-semibold text-primary hover:underline">
+                  View cart →
+                </a>
+              </div>
+            }
+          } @else {
+            <button
+              type="button"
+              disabled
+              class="inline-flex h-12 w-full cursor-not-allowed items-center justify-center rounded-xl bg-gray-200 px-6 text-sm font-semibold text-gray-500"
+            >
+              Out of stock
+            </button>
+          }
 
           <a
             routerLink="/products"
             class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-primary"
           >
             <span aria-hidden="true">←</span>
-            Continuer à explorer
+            Continue browsing
           </a>
 
         </div>
@@ -368,7 +433,7 @@
           id="description-title"
           class="text-2xl font-extrabold tracking-tight text-gray-950"
         >
-          Description du produit
+          Product description
         </h2>
 
         @if (product()!.description) {
@@ -382,7 +447,7 @@
         } @else {
 
           <p class="mt-5 text-sm text-muted">
-            Aucune description disponible.
+            No description available.
           </p>
 
         }
@@ -403,11 +468,11 @@
             id="recommendations-title"
             class="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl"
           >
-            Vous pourriez aussi aimer
+            You may also like
           </h2>
 
           <p class="mt-3 text-sm leading-7 text-muted">
-            Découvrez des produits similaires selon leurs caractéristiques.
+            Discover similar products based on their features.
           </p>
 
         </div>
@@ -416,7 +481,7 @@
           routerLink="/products"
           class="inline-flex min-h-11 items-center gap-2 self-start rounded-lg px-3 text-sm font-semibold text-[#C2410C] hover:bg-orange-50 sm:self-auto"
         >
-          Explorer le catalogue
+          Explore catalog
           <span aria-hidden="true">→</span>
         </a>
 
@@ -428,7 +493,7 @@
         <div
           class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           role="status"
-          aria-label="Chargement des recommandations"
+          aria-label="Loading recommendations"
         >
 
           @for (item of [1, 2, 3]; track item) {
@@ -460,7 +525,7 @@
         >
 
           <p class="text-sm font-medium text-gray-700">
-            Les recommandations sont momentanément indisponibles.
+            Recommendations are temporarily unavailable.
           </p>
 
           <button
@@ -468,7 +533,7 @@
             (click)="retryRecommendations()"
             class="mt-4 min-h-11 rounded-xl bg-primary px-6 py-2 text-sm font-bold text-gray-950 hover:bg-primary-hover"
           >
-            Réessayer
+            Retry
           </button>
 
         </div>
@@ -483,7 +548,7 @@
         >
 
           <p class="text-sm text-muted">
-            Aucun produit similaire disponible pour le moment.
+            No similar products available at the moment.
           </p>
 
         </div>
