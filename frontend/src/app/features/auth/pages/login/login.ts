@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 
@@ -13,6 +13,7 @@ export class Login {
   private readonly fb           = inject(FormBuilder);
   private readonly authService  = inject(AuthService);
   private readonly notification = inject(NotificationService);
+  private readonly router       = inject(Router);
 
   readonly loading      = signal(false);
   readonly showPassword = signal(false);
@@ -33,6 +34,7 @@ export class Login {
       next: () => {
         this.loading.set(false);
         this.notification.success('Welcome back! Signed in successfully.');
+        this.router.navigate(['/']);
       },
       error:    () => this.loading.set(false),
       complete: () => this.loading.set(false)

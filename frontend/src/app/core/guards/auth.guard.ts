@@ -9,6 +9,5 @@ export const authGuard: CanActivateFn = () => {
   if (storage.get<string>('access_token')) {
     return true;
   }
-  router.navigate(['/auth/login']);
-  return false;
+  return router.createUrlTree(['/auth/login']);
 };

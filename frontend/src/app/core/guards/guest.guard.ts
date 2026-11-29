@@ -9,6 +9,5 @@ export const guestGuard: CanActivateFn = () => {
   if (!storage.get<string>('access_token')) {
     return true;
   }
-  router.navigate(['/']);
-  return false;
+  return router.createUrlTree(['/']);
 };

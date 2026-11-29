@@ -9,22 +9,32 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
+    private static final List<String> TRUSTED_ORIGINS = List.of(
+            "http://localhost:4200",
+            "http://localhost:3000"
+    );
+
     @Autowired
     private AuthService authService;
 
     @Autowired
-    private  RefreshCookie refreshCookie;
+    private RefreshCookie refreshCookie;
+
+    @Value("${app.frontend-url:http://localhost:4200}")
+    private String defaultFrontendUrl;
 
 
     @PostMapping("/register")
@@ -88,5 +98,31 @@ public class AuthController {
                 "email", user.getEmail(),
                 "role", user.getRole().name()
         ));
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<Map<String, String>> forgotPassword(
+            @Valid @RequestBody ForgotPasswordRequest request,
+            HttpServletRequest http
+    ) {
+        String origin = http.getHeader("Origin");
+        String frontendBase = (origin != null && TRUSTED_ORIGINS.contains(origin))
+                ? origin
+                : defaultFrontendUrl;
+        authService.forgotPassword(request.getEmail(), frontendBase);
+        return ResponseEntity.ok(Map.of(
+                "message", "Si un compte existe avec cet email, un lien de réinitialisation a été envoyé."
+        ));
+    }
+
+    @GetMapping("/reset-password/validate")
+    public ResponseEntity<Map<String, Boolean>> validateResetToken(@RequestParam String token) {
+        return ResponseEntity.ok(Map.of("valid", authService.isResetTokenValid(token)));
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<Map<String, String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        authService.resetPassword(request.getToken(), request.getNewPassword());
+        return ResponseEntity.ok(Map.of("message", "Mot de passe réinitialisé avec succès."));
     }
 }

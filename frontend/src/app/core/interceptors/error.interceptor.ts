@@ -17,10 +17,15 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => err);
       }
 
-      // 401 outside of auth endpoints → clear session and redirect
+      // 401 outside of auth endpoints → clear session; redirect only on protected pages
       if (err.status === 401 && !req.url.includes('/api/auth/')) {
         storage.remove('access_token');
-        router.navigate(['/auth/login']);
+        storage.remove('session_started_at');
+        const currentUrl = router.url;
+        const onProtectedPage = ['/profile', '/cart', '/checkout', '/orders'].some(p => currentUrl.startsWith(p));
+        if (onProtectedPage) {
+          router.navigate(['/auth/login']);
+        }
         return throwError(() => err);
       }
 

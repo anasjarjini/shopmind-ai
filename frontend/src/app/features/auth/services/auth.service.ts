@@ -13,8 +13,8 @@ export class AuthService {
   private readonly router       = inject(Router);
   private readonly notification = inject(NotificationService);
 
-  /** JWT access token (from localStorage). */
-  readonly token       = signal<string | null>(this.storage.get<string>('access_token'));
+  /** JWT access token (synced with StorageService). */
+  readonly token       = this.storage.accessToken;
   /** Currently authenticated user. */
   readonly currentUser = signal<User | null>(null);
   /** True when a valid token is present. */
@@ -58,6 +58,18 @@ export class AuthService {
     this.notification.info('You have been logged out.');
   }
 
+  logoutAll(): void {
+    this.http.post('/api/auth/logout-all', {}).subscribe({
+      next: () => {
+        this.clearAuth();
+        this.notification.info('All active sessions have been logged out.');
+      },
+      error: () => {
+        this.clearAuth();
+      }
+    });
+  }
+
   changePassword(currentPassword: string, newPassword: string) {
     return this.http.put<{ message: string }>('/api/users/password', { currentPassword, newPassword }).pipe(
       tap(() => this.notification.success('Password changed successfully.')),
@@ -69,10 +81,37 @@ export class AuthService {
     );
   }
 
+  forgotPassword(email: string) {
+    return this.http.post<{ message: string }>('/api/auth/forgot-password', { email }).pipe(
+      catchError(err => {
+        const msg = this.extractError(err, 'Could not send reset email. Please try again.');
+        this.notification.error(msg);
+        return throwError(() => err);
+      })
+    );
+  }
+
+  validateResetToken(token: string) {
+    return this.http.get<{ valid: boolean }>('/api/auth/reset-password/validate', {
+      params: { token }
+    });
+  }
+
+  resetPassword(token: string, newPassword: string) {
+    return this.http.post<{ message: string }>('/api/auth/reset-password', { token, newPassword }).pipe(
+      tap(() => this.notification.success('Password reset successfully! You can now sign in.')),
+      catchError(err => {
+        const msg = this.extractError(err, 'Reset link is invalid or expired.');
+        this.notification.error(msg);
+        return throwError(() => err);
+      })
+    );
+  }
+
   loadMe(): void {
     this.http.get<User>('/api/auth/me').subscribe({
       next: user => this.currentUser.set(user),
-      error: () => this.clearAuth()
+      error: () => this.clearSessionState()
     });
   }
 
@@ -90,7 +129,7 @@ export class AuthService {
 
   private applyAuth(res: AuthResponse): void {
     this.storage.set('access_token', res.token);
-    this.token.set(res.token);
+    this.storage.set('session_started_at', new Date().toISOString());
     this.currentUser.set({
       id: '',                              // updated by loadMe()
       fullName: res.fullName,
@@ -100,10 +139,14 @@ export class AuthService {
     this.loadMe();
   }
 
-  private clearAuth(): void {
+  private clearSessionState(): void {
     this.storage.remove('access_token');
-    this.token.set(null);
+    this.storage.remove('session_started_at');
     this.currentUser.set(null);
+  }
+
+  private clearAuth(): void {
+    this.clearSessionState();
     this.router.navigate(['/']);
   }
 }

@@ -86,7 +86,7 @@ export class Register {
       next: () => {
         this.loading.set(false);
         this.notification.success('Account created! Welcome to EShop 🎉');
-        this.router.navigate(['/auth/login']);
+        this.router.navigate(['/']);
       },
       error:    () => this.loading.set(false),
       complete: () => this.loading.set(false)

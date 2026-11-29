@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 
 @Component({
@@ -10,6 +11,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
 })
 export class ForgotPassword {
   private readonly fb           = inject(FormBuilder);
+  private readonly authService  = inject(AuthService);
   private readonly notification = inject(NotificationService);
 
   readonly loading = signal(false);
@@ -24,11 +26,15 @@ export class ForgotPassword {
   onSubmit(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
     this.loading.set(true);
-    // UI-only: no backend endpoint yet
-    setTimeout(() => {
-      this.loading.set(false);
-      this.sent.set(true);
-      this.notification.success('Reset link sent! Check your inbox.');
-    }, 1200);
+
+    const email = (this.email.value ?? '').trim();
+    this.authService.forgotPassword(email).subscribe({
+      next: () => {
+        this.loading.set(false);
+        this.sent.set(true);
+        this.notification.success('If an account exists, a reset link has been sent!');
+      },
+      error: () => this.loading.set(false)
+    });
   }
 }
