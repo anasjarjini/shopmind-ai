@@ -36,20 +36,20 @@
           <span
             class="text-xs font-bold uppercase tracking-wider text-orange-800"
           >
-            Shopping intelligent
+            Smart shopping
           </span>
 
         </div>
 
-        <!-- Titre principal -->
+        <!-- Main title -->
         <h1
           id="hero-title"
           class="max-w-xl text-4xl font-extrabold leading-[1.12] tracking-tight text-gray-950 sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem]"
         >
-          La technologie qui
+          Technology that
 
           <span class="block text-[#C2410C]">
-            vous ressemble.
+            fits your life.
           </span>
         </h1>
 
@@ -57,20 +57,20 @@
         <p
           class="mt-5 max-w-md text-base leading-7 text-gray-600 sm:text-lg sm:leading-8"
         >
-          Découvrez des ordinateurs, smartphones et accessoires
-          adaptés à vos besoins, avec des recommandations
-          intelligentes grâce à ShopMind AI.
+          Discover laptops, smartphones, and accessories
+          tailored to your needs, powered by intelligent
+          recommendations from ShopMind AI.
         </p>
 
         <!-- Actions -->
         <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
 
-          <!-- Bouton principal -->
+          <!-- Primary button -->
           <a
             routerLink="/products"
             class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-gray-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            Explorer les produits
+            Explore products
 
             <svg
               aria-hidden="true"
@@ -86,12 +86,12 @@
             </svg>
           </a>
 
-          <!-- Bouton secondaire -->
+          <!-- Secondary button -->
           <a
             href="#selection"
             class="inline-flex min-h-12 items-center justify-center rounded-xl border border-gray-300 bg-white/90 px-6 py-3 text-sm font-semibold text-gray-800 transition-all duration-200 hover:border-gray-400 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            Découvrir la sélection
+            Browse featured picks
           </a>
 
         </div>
@@ -113,27 +113,27 @@
 
       <div class="mb-3 flex items-center gap-3">
         <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C2410C]">
-          Découvrez nos univers
+          Discover our collections
         </p>
       </div>
 
       <h2 id="categories-title" class="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl lg:text-[2rem]">
-        Explorez nos catégories
+        Explore our categories
       </h2>
 
       <p class="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base" >
-        Ordinateurs, smartphones, accessoires et bien plus.
-        Trouvez rapidement ce qui vous correspond.
+        Laptops, smartphones, accessories, and much more.
+        Quickly find what suits your needs.
       </p>
 
     </div>
 
-    <!-- Tous les produits -->
+    <!-- All products -->
     <a
       routerLink="/products"
       class="group inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-lg px-3 text-sm font-semibold text-[#C2410C] transition-colors duration-200 hover:bg-orange-50 hover:text-[#9A3412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:self-auto"
     >
-      Voir tout le catalogue
+      View full catalog
 
       <svg
         aria-hidden="true"
@@ -163,7 +163,7 @@
       <a
         routerLink="/products"
         [queryParams]="{ categoryId: category.id }"
-        [attr.aria-label]="'Explorer la catégorie ' + category.name"
+        [attr.aria-label]="'Explore category ' + category.name"
         class="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#EAEAEA] bg-white p-2 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none sm:p-2.5"
       >
 
@@ -211,7 +211,7 @@
             <span
               class="text-xs font-medium text-gray-500 transition-colors duration-200 group-hover:text-[#C2410C]"
             >
-              Explorer
+              Explore
             </span>
 
             <!-- Flèche -->
@@ -276,7 +276,7 @@
               [queryParams]="{ categoryId: section.id }"
               class="group inline-flex min-h-11 items-center gap-2 self-start rounded-lg px-3 text-sm font-semibold text-[#C2410C] transition-colors hover:bg-orange-50 hover:text-[#9A3412] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:self-auto"
             >
-              Voir tout
+              View all
 
               <svg
                 aria-hidden="true"
@@ -297,7 +297,7 @@
           @if (section.status === 'loading') {
 
             <p class="sr-only" role="status">
-              Chargement de {{ section.title }}…
+              Loading {{ section.title }}…
             </p>
 
             <div
@@ -370,11 +370,11 @@
               </div>
 
               <p class="font-semibold text-gray-900">
-                Impossible de charger cette sélection.
+                Unable to load this selection.
               </p>
 
               <p class="mt-2 text-sm text-gray-600">
-                Vérifiez votre connexion puis réessayez.
+                Check your connection and try again.
               </p>
 
               <button
@@ -382,7 +382,7 @@
                 (click)="retrySection(section.id)"
                 class="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-6 py-2 text-sm font-semibold text-gray-950 transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                Réessayer
+                Retry
               </button>
 
             </div>
@@ -393,8 +393,7 @@
 
             <div class="rounded-2xl border border-border bg-surface px-6 py-12 text-center">
               <p class="text-sm font-medium text-gray-700">
-                Aucun produit disponible dans cette catégorie
-                pour le moment.
+                No products available in this category right now.
               </p>
             </div>
 
@@ -418,18 +417,17 @@
     <p
       class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#C2410C]"
     >
-      Explorez davantage
+      Explore more
     </p>
     <h2
       id="collections-title"
       class="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl"
     >
-      Complétez votre setup
+      Complete your setup
     </h2>
 
     <p class="mt-3 text-sm leading-7 text-muted sm:text-base">
-      Découvrez nos moniteurs et composants pour créer
-      un environnement adapté à vos besoins.
+      Discover our monitors and components to build a workspace tailored to your needs.
     </p>
 
   </div>
@@ -465,21 +463,20 @@
         <span
           class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2410C]"
         >
-          Votre espace de travail
+          Your workspace
         </span>
 
         <!-- Title -->
         <h3
           class="mt-3 text-2xl font-extrabold tracking-tight text-gray-950 sm:text-[1.75rem]"
         >
-          Un nouvel horizon.
+          A wider horizon.
         </h3>
 
         <!-- Description -->
         <p class="mt-3 max-w-md text-sm leading-7 text-gray-600">
-          Explorez notre sélection de moniteurs pour
-          travailler, créer et profiter de vos contenus
-          dans les meilleures conditions.
+          Explore our selection of monitors for work, creation,
+          and enjoying your content in crisp clarity.
         </p>
 
         <!-- Link -->
@@ -488,7 +485,7 @@
           <span
             class="text-sm font-bold text-[#C2410C]"
           >
-            Explorer les moniteurs
+            Explore monitors
           </span>
 
           <span
@@ -549,14 +546,13 @@
         <h3
           class="mt-3 text-2xl font-extrabold tracking-tight text-gray-950 sm:text-[1.75rem]"
         >
-          Passez au niveau supérieur.
+          Take it to the next level.
         </h3>
 
         <!-- Description -->
         <p class="mt-3 max-w-md text-sm leading-7 text-gray-600">
-          Découvrez nos processeurs, cartes graphiques,
-          mémoires et composants pour faire évoluer
-          votre ordinateur.
+          Discover our processors, graphics cards, memory,
+          and components to upgrade your PC.
         </p>
 
         <!-- Link -->
@@ -565,7 +561,7 @@
           <span
             class="text-sm font-bold text-[#C2410C]"
           >
-            Explorer les composants
+            Explore components
           </span>
 
           <span

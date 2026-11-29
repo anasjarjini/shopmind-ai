@@ -3,104 +3,71 @@
 
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-      <!-- Présentation -->
+      <!-- About -->
       <div class="space-y-5 lg:col-span-2">
-       <a
-        routerLink="/"
-        class="order-1 inline-flex shrink-0 items-center rounded-lg mr-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-        aria-label="ShopMind AI - Aller à l'accueil"
-      >
-        <img
-          src="/logo.png"
-          alt=""
-          width="66"
-          height="66"
-          class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
-        />
-      </a>
+        <a
+          routerLink="/"
+          class="order-1 inline-flex shrink-0 items-center rounded-lg mr-16 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          aria-label="ShopMind AI - Go to home"
+        >
+          <img
+            src="/logo.png"
+            alt=""
+            width="66"
+            height="66"
+            class="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
+          />
+        </a>
 
         <p class="max-w-md text-sm leading-7 text-white/70">
-          Découvrez ordinateurs, smartphones et accessoires sélectionnés pour
-          vous. ShopMind vous aide à trouver les produits adaptés à vos besoins.
+          Discover laptops, smartphones, and accessories curated for you.
+          ShopMind helps you find the tech gear that fits your needs.
         </p>
 
         <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-white/80">
-          <svg
-            aria-hidden="true"
-            class="h-4 w-4 text-primary"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path
-              d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"
-              stroke-linejoin="round"
-            />
+          <svg aria-hidden="true" class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z" stroke-linejoin="round" />
           </svg>
-          Recommandations intelligentes
+          Smart AI Recommendations
         </div>
       </div>
 
-      <!-- Boutique -->
+      <!-- Shop -->
       <div>
         <h2 class="mb-5 text-sm font-bold uppercase tracking-wider">
-          Boutique
+          Shop
         </h2>
 
-        <nav aria-label="Navigation du pied de page">
+        <nav aria-label="Footer navigation">
           <ul class="space-y-3 text-sm text-white/70">
-            <li>
-              <a routerLink="/" class="transition-colors hover:text-primary">
-                Accueil
-              </a>
-            </li>
-            <li>
-              <a routerLink="/products" class="transition-colors hover:text-primary">
-                Tous les produits
-              </a>
-            </li>
-            <li>
-              <a routerLink="/best-seller" class="transition-colors hover:text-primary">
-                Meilleures ventes
-              </a>
-            </li>
-            <li>
-              <a routerLink="/contact" class="transition-colors hover:text-primary">
-                Contact
-              </a>
-            </li>
+            <li><a routerLink="/" class="transition-colors hover:text-primary">Home</a></li>
+            <li><a routerLink="/products" class="transition-colors hover:text-primary">All Products</a></li>
+            <li><a routerLink="/best-seller" class="transition-colors hover:text-primary">Best Sellers</a></li>
+            <li><a routerLink="/contact" class="transition-colors hover:text-primary">Contact</a></li>
           </ul>
         </nav>
       </div>
 
-      <!-- Espace client -->
+      <!-- Account -->
       <div>
         <h2 class="mb-5 text-sm font-bold uppercase tracking-wider">
-          Espace client
+          Customer Area
         </h2>
 
-        <nav aria-label="Liens du compte client">
+        <nav aria-label="Customer account links">
           <ul class="space-y-3 text-sm text-white/70">
+            <li><a routerLink="/cart" class="transition-colors hover:text-primary">My Cart</a></li>
+            <li><a routerLink="/orders" class="transition-colors hover:text-primary">My Orders</a></li>
+            <li><a routerLink="/profile" class="transition-colors hover:text-primary">My Profile</a></li>
             <li>
-              <a routerLink="/cart" class="transition-colors hover:text-primary">
-                Mon panier
-              </a>
+              <button type="button" (click)="openAuth('login')" class="transition-colors hover:text-primary">
+                Sign in
+              </button>
             </li>
             <li>
-              <a routerLink="/profile" class="transition-colors hover:text-primary">
-                Mon profil
-              </a>
-            </li>
-            <li>
-              <a routerLink="/auth/login" class="transition-colors hover:text-primary">
-                Connexion
-              </a>
-            </li>
-            <li>
-              <a routerLink="/auth/register" class="transition-colors hover:text-primary">
-                Créer un compte
-              </a>
+              <button type="button" (click)="openAuth('register')" class="transition-colors hover:text-primary">
+                Create account
+              </button>
             </li>
           </ul>
         </nav>
@@ -108,27 +75,17 @@
 
     </div>
 
-    <!-- Bas du footer -->
+    <!-- Bottom bar -->
     <div class="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-xs text-white/60">
-        © {{ currentYear }} ShopMind AI. Tous droits réservés.
+        © {{ currentYear }} ShopMind AI. All rights reserved.
       </p>
 
       <p class="flex items-center gap-2 text-xs text-white/60">
-        <svg
-          aria-hidden="true"
-          class="h-4 w-4 text-primary"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <path
-            d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"
-            stroke-linejoin="round"
-          />
+        <svg aria-hidden="true" class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z" stroke-linejoin="round" />
         </svg>
-        Propulsé par ShopMind AI
+        Powered by ShopMind AI
       </p>
     </div>
 

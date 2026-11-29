@@ -36,7 +36,7 @@ export class BestSeller implements OnInit {
           this.loading.set(false);
         },
         error: (err) => {
-          console.error('Erreur de chargement', err);
+          console.error('Failed to load best sellers', err);
           this.error.set(true);
           this.loading.set(false);
         },

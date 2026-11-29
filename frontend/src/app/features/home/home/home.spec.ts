@@ -64,8 +64,8 @@ describe('Home', () => {
       .flush({ content: [] });
 
     expect(component.sections().map(section => section.status)).toEqual([
-      'error',
       'loaded',
+      'error',
       'loaded',
     ]);
 
@@ -76,9 +76,9 @@ describe('Home', () => {
     expect(retry.request.params.get('size')).toBe('3');
     retry.flush({ content: [createProduct(21, 2)] });
 
-    expect(component.sections()[0].status).toBe('loaded');
-    expect(component.sections()[0].products).toHaveLength(1);
-    expect(component.sections()[1].products).toHaveLength(0);
+    expect(component.sections()[1].status).toBe('loaded');
+    expect(component.sections()[1].products).toHaveLength(1);
+    expect(component.sections()[0].products).toHaveLength(0);
     expect(component.sections()[2].products).toHaveLength(0);
   });
 

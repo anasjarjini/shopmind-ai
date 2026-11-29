@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
+import { guestGuard } from './core/guards/guest.guard';
+import { StorefrontLayout } from './features/layout/storefront-layout/storefront-layout';
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./features/layout/storefront-layout/storefront-layout').then(
-        (m) => m.StorefrontLayout,
-      ),
+    component: StorefrontLayout,
     children: [
       {
         path: '',
@@ -29,10 +29,47 @@ export const routes: Routes = [
         path: 'best-seller',
         loadComponent: () => import('./features/best-seller/best-seller').then((m) => m.BestSeller),
       },
+      {
+        path: 'contact',
+        loadComponent: () => import('./features/contact/contact').then((m) => m.ContactPage),
+      },
+      {
+        path: 'profile',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/profile/pages/profile/profile').then((m) => m.Profile),
+      },
+      {
+        path: 'cart',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/cart/pages/cart/cart').then((m) => m.CartPage),
+      },
+      {
+        path: 'checkout',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/orders/pages/checkout/checkout').then((m) => m.CheckoutPage),
+      },
+      {
+        path: 'orders',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/orders/pages/order-list/order-list').then((m) => m.OrderListPage),
+      },
+      {
+        path: 'orders/:id',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/orders/pages/order-details/order-details').then(
+            (m) => m.OrderDetailsPage,
+          ),
+      },
     ],
   },
   {
     path: 'auth',
+    canActivate: [guestGuard],
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
   {

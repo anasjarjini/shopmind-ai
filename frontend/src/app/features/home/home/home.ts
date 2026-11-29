@@ -30,7 +30,7 @@ export class Home implements OnInit {
   readonly categories = [
     {
       id: 2,
-      name: 'Ordinateurs portables',
+      name: 'Laptops',
       image: '/pc.png',
     },
     {
@@ -40,17 +40,17 @@ export class Home implements OnInit {
     },
     {
       id: 4,
-      name: 'Accessoires',
+      name: 'Accessories',
       image: '/OIP.png',
     },
     {
       id: 5,
-      name: 'Composants PC',
+      name: 'PC Components',
       image: '/piece_pc.png',
     },
     {
       id: 6,
-      name: 'Moniteurs',
+      name: 'Monitors',
       image: '/monitors.png',
     },
   ];
@@ -58,22 +58,22 @@ export class Home implements OnInit {
   readonly sections = signal<ProductSection[]>([
     {
       id: 4,
-      title: 'Accessoires',
-      subtitle: 'Complétez votre équipement high-tech',
+      title: 'Accessories',
+      subtitle: 'Complete your high-tech setup',
       products: [],
       status: 'loading',
     },
     {
       id: 2,
-      title: 'Ordinateurs portables',
-      subtitle: 'Trouvez le PC adapté à vos besoins',
+      title: 'Laptops',
+      subtitle: 'Find the right PC for your needs',
       products: [],
       status: 'loading',
     },
     {
       id: 3,
       title: 'Smartphones',
-      subtitle: 'Découvrez notre sélection de téléphones',
+      subtitle: 'Discover our selection of phones',
       products: [],
       status: 'loading',
     },

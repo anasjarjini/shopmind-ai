@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthModalService } from '../../../core/services/auth-modal.service';
 import { AuthService } from '../../../features/auth/services/auth.service';
+import { CartService } from '../../../features/cart/services/cart.service';
 
 @Component({
   selector: 'app-store-header',
@@ -13,8 +15,10 @@ import { AuthService } from '../../../features/auth/services/auth.service';
 export class StoreHeader {
 
   private readonly router = inject(Router);
+  private readonly authModal = inject(AuthModalService);
 
   readonly auth = inject(AuthService);
+  readonly cartService = inject(CartService);
   readonly menuOpen = signal(false);
 
   searchProducts(value: string): void {
@@ -32,9 +36,14 @@ export class StoreHeader {
     if (this.auth.isLoggedIn()) {
       this.router.navigate(['/cart']);
     } else {
-      this.router.navigate(['/auth/login']);
+      this.authModal.open('login', '/cart');
     }
 
+    this.menuOpen.set(false);
+  }
+
+  openAuthModal(): void {
+    this.authModal.open('login');
     this.menuOpen.set(false);
   }
 

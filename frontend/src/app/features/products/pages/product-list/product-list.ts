@@ -51,11 +51,11 @@ export class ProductList {
   readonly formatPrice = formatPrice;
 
   readonly categories = [
-    { id: 2, label: 'Ordinateurs portables' },
+    { id: 2, label: 'Laptops' },
     { id: 3, label: 'Smartphones' },
-    { id: 4, label: 'Accessoires' },
-    { id: 5, label: 'Composants PC' },
-    { id: 6, label: 'Moniteurs' },
+    { id: 4, label: 'Accessories' },
+    { id: 5, label: 'PC Components' },
+    { id: 6, label: 'Monitors' },
   ];
 
   readonly state = signal<CatalogState>({ status: 'loading', products: [] });
@@ -73,32 +73,32 @@ export class ProductList {
 
   readonly title = computed(() => {
     const query = this.activeQuery();
-    if (query.name) return 'Résultats de recherche';
+    if (query.name) return 'Search results';
     if (query.categoryId !== null) {
       return (
-        this.categories.find((c) => c.id === query.categoryId)?.label ?? 'Produits de la catégorie'
+        this.categories.find((c) => c.id === query.categoryId)?.label ?? 'Category products'
       );
     }
-    return 'Tous les produits';
+    return 'All products';
   });
 
   readonly subtitle = computed(() => {
     const query = this.activeQuery();
     return query.name
-      ? `Résultats pour « ${query.name} »`
-      : 'Explorez notre sélection high-tech et trouvez votre prochain équipement.';
+      ? `Results for "${query.name}"`
+      : 'Explore our high-tech selection and find your next device.';
   });
 
-  /** Facettes calculées sur TOUS les produits de la catégorie/recherche chargée. */
+  /** Facets computed across ALL products in the loaded category/search. */
   readonly brands = computed(() => {
     const counts = new Map<string, number>();
     for (const product of this.state().products) {
-      const brand = product.brand?.trim() || 'Autre';
+      const brand = product.brand?.trim() || 'Other';
       counts.set(brand, (counts.get(brand) ?? 0) + 1);
     }
     return [...counts.entries()]
       .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'fr'));
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en'));
   });
 
   readonly visibleBrands = computed(() =>

@@ -1,4 +1,4 @@
-const euroFormatter = new Intl.NumberFormat('fr-FR', {
+const euroFormatter = new Intl.NumberFormat('en-IE', {
   style: 'currency',
   currency: 'EUR',
 });
