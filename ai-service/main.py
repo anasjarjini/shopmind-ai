@@ -5,11 +5,16 @@ from sqlalchemy import text
 
 from database import get_db, test_database_connection
 from fastapi import Query
+from recommendation.personalized_router import (
+    router as personalized_router
+)
 
 from recommendation.recommendation_service import (recommendation_service)
 from repositories.product_repository import ProductRepository
 
 app = FastAPI(title="ShopMind AI",description="AI Product Recommendation Microservice",version="1.0.0")
+
+app.include_router(personalized_router)
 
 
 @app.get("/")

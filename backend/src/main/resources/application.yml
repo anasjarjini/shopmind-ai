@@ -48,6 +48,7 @@ jwt:
 shopmind:
   ai:
     base-url: ${SHOPMIND_AI_BASE_URL:http://localhost:8000}
+    internal-key: ${SHOPMIND_AI_INTERNAL_KEY:}
   
 cookie:
   secure: ${COOKIE_SECURE:false}

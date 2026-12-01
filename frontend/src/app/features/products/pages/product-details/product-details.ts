@@ -11,6 +11,7 @@ import { NotificationService } from '../../../../core/services/notification.serv
 import { AuthService } from '../../../auth/services/auth.service';
 import { CartService } from '../../../cart/services/cart.service';
 import { ProductService } from '../../services/product.service';
+import { UserInteractionService } from '../../services/user-interaction.service';
 
 @Component({
   selector: 'app-product-details',
@@ -26,6 +27,8 @@ export class ProductDetails {
   private readonly authModal = inject(AuthModalService);
   private readonly notification = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
+
+  private readonly interactionService = inject(UserInteractionService);
 
   private currentId: number | null = null;
 
@@ -67,11 +70,9 @@ export class ProductDetails {
       .pipe(
         map((params) => {
           const rawId = params.get('id');
-
           if (rawId === null) {
             return null;
           }
-
           const id = Number(rawId);
 
           return Number.isSafeInteger(id) && id > 0 ? id : null;
@@ -103,14 +104,9 @@ export class ProductDetails {
 
           return merge(
             this.productService.getProduct(id).pipe(
-              map((product) => ({
-                kind: 'product' as const,
-                product,
-              })),
-
+              map((product) => ({ kind: 'product' as const, product })),
               catchError((error: unknown) => {
                 console.error('Erreur de chargement du produit', error);
-
                 return of({
                   kind: 'product' as const,
                   product: null,
@@ -140,60 +136,68 @@ export class ProductDetails {
         }),
         takeUntilDestroyed(this.destroyRef),
       )
-
       .subscribe((result) => {
         if (result.kind === 'product') {
           this.product.set(result.product);
-
           this.status.set(result.product ? 'loaded' : 'error');
+          if (result.product) {
+            this.trackProductView(result.product.id);
+          }
         } else {
           this.recommendations.set(result.recommendations);
-
           this.recommendationsStatus.set(result.failed ? 'error' : 'loaded');
         }
       });
   }
 
-  // Choisir une miniature
   selectImage(index: number): void {
     if (!this.images()[index]) {
       return;
     }
-
     this.selectedImageIndex.set(index);
     this.imageUnavailable.set(false);
+  }
+
+  private trackProductView(productId: number): void {
+    if (!this.authService.isLoggedIn()) {
+      return;
+    }
+    this.interactionService
+      .trackView(productId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          console.log('AI interaction recorded for product:', productId);
+        },
+        error: (error: unknown) => {
+          console.warn('Unable to record product view', error);
+        },
+      });
   }
 
   // Image précédente
   previousImage(): void {
     const count = this.images().length;
-
     if (count <= 1) {
       return;
     }
-
     const previous = (this.selectedImageIndex() - 1 + count) % count;
-
     this.selectImage(previous);
   }
 
   // Image suivante
   nextImage(): void {
     const count = this.images().length;
-
     if (count <= 1) {
       return;
     }
-
     const next = (this.selectedImageIndex() + 1) % count;
-
     this.selectImage(next);
   }
 
   // Réessayer le chargement du produit
   retry(): void {
     const id = this.currentId;
-
     if (id === null) {
       return;
     }
@@ -213,13 +217,13 @@ export class ProductDetails {
           this.product.set(product);
           this.selectedImageIndex.set(0);
           this.status.set('loaded');
+          this.trackProductView(product.id);
         },
 
         error: (error: unknown) => {
           if (this.currentId !== id) {
             return;
           }
-
           console.error('Erreur du produit', error);
           this.status.set('error');
         },
@@ -271,6 +275,7 @@ export class ProductDetails {
 
   addToCart(): void {
     const current = this.product();
+
     if (!current || current.stock <= 0 || this.addingToCart()) {
       return;
     }
@@ -282,11 +287,28 @@ export class ProductDetails {
     }
 
     this.addingToCart.set(true);
+
     this.cartService.addItem(current.id, this.quantity()).subscribe({
       next: () => {
+        // 1. Le produit est ajouté au panier
         this.addingToCart.set(false);
         this.addedToCart.set(true);
+
+        // 2. Envoyer FAVORITE à l'IA
+        this.interactionService
+          .addFavorite(current.id)
+          .pipe(takeUntilDestroyed(this.destroyRef))
+          .subscribe({
+            next: () => {
+              console.log('FAVORITE enregistré :', current.id);
+            },
+
+            error: (error) => {
+              console.warn('Erreur interaction FAVORITE', error);
+            },
+          });
       },
+
       error: () => {
         this.addingToCart.set(false);
       },

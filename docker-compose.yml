@@ -47,6 +47,7 @@ services:
       APP_FRONTEND_URL: ${APP_FRONTEND_URL:-http://localhost:4200}
       JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       JWT_EXPIRATION: 86400000
+      SHOPMIND_AI_INTERNAL_KEY: shopmind
     volumes:
       - ./backend/src:/app/src
       - ./backend/pom.xml:/app/pom.xml
@@ -67,6 +68,7 @@ services:
       DATABASE_NAME: shopmind
       DATABASE_USER: shopmind
       DATABASE_PASSWORD: shopmind
+      SHOPMIND_AI_INTERNAL_KEY: shopmind
 
     volumes:
       - ./ai-service:/app

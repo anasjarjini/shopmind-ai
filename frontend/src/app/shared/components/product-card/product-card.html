@@ -1,59 +1,61 @@
 
 
 <a
-  [routerLink]="['/products', product().id]"
+[routerLink]="['/products', product().id]"
   [attr.aria-label]="'View details for ' + product().name"
   class="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white transition-colors duration-200 hover:border-[#CFCFCF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 >
 
-  <!-- IMAGE -->
-  <div
-    class="relative flex aspect-[5/4] items-center justify-center overflow-hidden bg-[#F7F7F7] p-6 sm:p-8"
-  >
 
-    @if (product().mainImageUrl && !imageUnavailable()) {
+<!-- IMAGE -->
+<div
+  class="relative aspect-[5/4] w-full overflow-hidden bg-white"
+>
 
-      <img
-        [src]="product().mainImageUrl"
-        alt=""
-        class="h-full w-full object-contain"
-        [attr.loading]="priority() ? 'eager' : 'lazy'"
-        [attr.fetchpriority]="priority() ? 'high' : 'auto'"
-        decoding="async"
-        (error)="imageUnavailable.set(true)"
-      />
+  @if (product().mainImageUrl && !imageUnavailable()) {
 
-    } @else {
+    <img
+      [src]="product().mainImageUrl"
+      [alt]="product().name"
+      class="absolute inset-0 block h-full w-full object-contain object-center"
+      [attr.loading]="priority() ? 'eager' : 'lazy'"
+      [attr.fetchpriority]="priority() ? 'high' : 'auto'"
+      decoding="async"
+      (error)="imageUnavailable.set(true)"
+    />
 
-      <div
-        class="flex flex-col items-center gap-3 text-gray-400"
-        aria-label="Product image unavailable"
+  } @else {
+
+    <div
+      class="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#F7F7F7] text-gray-400"
+      aria-label="Product image unavailable"
+    >
+      <svg
+        aria-hidden="true"
+        class="h-9 w-9"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
       >
-        <svg
-          aria-hidden="true"
-          class="h-9 w-9"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        >
-          <rect x="3" y="4" width="18" height="16" rx="2"/>
-          <circle cx="8.5" cy="9" r="1.5"/>
-          <path
-            d="m21 15-5-5L5 20"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <circle cx="8.5" cy="9" r="1.5"/>
+        <path
+          d="m21 15-5-5L5 20"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
 
-        <span class="text-xs">
-          Image unavailable
-        </span>
-      </div>
+      <span class="text-xs">
+        Image unavailable
+      </span>
+    </div>
 
-    }
+  }
 
-  </div>
+</div>
+
 
   <!-- INFORMATIONS -->
   <div class="flex flex-1 flex-col px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
