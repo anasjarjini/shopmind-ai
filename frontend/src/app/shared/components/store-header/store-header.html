@@ -133,6 +133,16 @@
         }
       </button>
       @if (auth.isLoggedIn()) {
+        @if (auth.isAdmin()) {
+          <a
+            routerLink="/admin/products"
+            routerLinkActive="bg-primary text-white"
+            ariaCurrentWhenActive="page"
+            class="whitespace-nowrap rounded-lg bg-primary/10 px-2.5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            Admin
+          </a>
+        }
         <a
           routerLink="/orders"
           routerLinkActive="bg-primary/10 font-semibold text-primary"
@@ -214,6 +224,17 @@
           }
         </button>
         @if (auth.isLoggedIn()) {
+          @if (auth.isAdmin()) {
+            <a
+              routerLink="/admin/products"
+              routerLinkActive="bg-primary text-white"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()"
+              class="flex min-h-11 items-center rounded-lg bg-primary/10 px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Admin
+            </a>
+          }
           <a
             routerLink="/orders"
             routerLinkActive="bg-primary/10 font-semibold text-primary"

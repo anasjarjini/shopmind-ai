@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './core/guards/admin.guard';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { StorefrontLayout } from './features/layout/storefront-layout/storefront-layout';
@@ -63,6 +64,30 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/orders/pages/order-details/order-details').then(
             (m) => m.OrderDetailsPage,
+          ),
+      },
+      {
+        path: 'admin/products',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/admin/pages/admin-products/admin-products').then(
+            (m) => m.AdminProductsPage,
+          ),
+      },
+      {
+        path: 'admin/products/new',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/admin/pages/admin-product-form/admin-product-form').then(
+            (m) => m.AdminProductFormPage,
+          ),
+      },
+      {
+        path: 'admin/products/:id/edit',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/admin/pages/admin-product-form/admin-product-form').then(
+            (m) => m.AdminProductFormPage,
           ),
       },
     ],

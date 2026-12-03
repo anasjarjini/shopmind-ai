@@ -22,7 +22,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         storage.remove('access_token');
         storage.remove('session_started_at');
         const currentUrl = router.url;
-        const onProtectedPage = ['/profile', '/cart', '/checkout', '/orders'].some(p => currentUrl.startsWith(p));
+        const onProtectedPage = ['/profile', '/cart', '/checkout', '/orders', '/admin'].some(p => currentUrl.startsWith(p));
         if (onProtectedPage) {
           router.navigate(['/auth/login']);
         }

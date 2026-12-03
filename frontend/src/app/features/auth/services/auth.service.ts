@@ -1,7 +1,7 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { tap, catchError, throwError } from 'rxjs';
+import { Observable, of, tap, catchError, finalize, shareReplay, throwError } from 'rxjs';
 import { StorageService } from '../../../core/services/storage.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { User, AuthResponse, LoginRequest, RegisterRequest } from '../../../shared/models/user.model';
@@ -19,6 +19,10 @@ export class AuthService {
   readonly currentUser = signal<User | null>(null);
   /** True when a valid token is present. */
   readonly isLoggedIn  = computed(() => !!this.token());
+  /** True when the authenticated user has the ADMIN role. */
+  readonly isAdmin     = computed(() => this.currentUser()?.role === 'ADMIN');
+
+  private meRequest$: Observable<User | null> | null = null;
 
   constructor() {
     // On app init, if a token exists, verify it with /me
@@ -109,10 +113,31 @@ export class AuthService {
   }
 
   loadMe(): void {
-    this.http.get<User>('/api/auth/me').subscribe({
-      next: user => this.currentUser.set(user),
-      error: () => this.clearSessionState()
-    });
+    this.ensureUserLoaded().subscribe();
+  }
+
+  ensureUserLoaded(): Observable<User | null> {
+    if (!this.token()) {
+      return of(null);
+    }
+    const existing = this.currentUser();
+    if (existing) {
+      return of(existing);
+    }
+    if (!this.meRequest$) {
+      this.meRequest$ = this.http.get<User>('/api/auth/me').pipe(
+        tap(user => this.currentUser.set(user)),
+        catchError(() => {
+          this.clearSessionState();
+          return of(null);
+        }),
+        finalize(() => {
+          this.meRequest$ = null;
+        }),
+        shareReplay(1),
+      );
+    }
+    return this.meRequest$;
   }
 
   // ─── Private helpers ────────────────────────────────────────────────────────

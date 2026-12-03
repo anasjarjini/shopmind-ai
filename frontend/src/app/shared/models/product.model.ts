@@ -34,6 +34,7 @@ export interface ProductImage {
 
 export interface ProductDetails {
   id: number;
+  amazonAsin?: string | null;
   name: string;
   description: string | null;
   brand: string;
@@ -53,4 +54,49 @@ export interface ProductDetails {
 export interface RecommendedProduct {
   product: ProductCard;
   similarityScore: number;
+}
+
+export interface Category {
+  id: number;
+  name: string;
+  description: string | null;
+}
+
+export interface ProductImageInput {
+  imageUrl: string;
+  position: number;
+  variant?: string | null;
+  sourceResolution?: string | null;
+}
+
+export interface AdminProductRequest {
+  amazonAsin?: string | null;
+  name: string;
+  description?: string | null;
+  brand: string;
+  store?: string | null;
+  price: number;
+  stock: number;
+  active: boolean;
+  category: string;
+  amazonRating?: number | null;
+  ratingCount?: number | null;
+  dateFirstAvailable?: string | null;
+  images: ProductImageInput[];
+}
+
+export interface AdminProductQuery {
+  name?: string | null;
+  categoryId?: number | null;
+  active?: boolean | null;
+  page?: number;
+  size?: number;
+}
+
+export interface ImportProductsResult {
+  totalInFile: number;
+  imported: number;
+  skippedExisting: number;
+  skippedDuplicatesInFile: number;
+  message: string;
 }

@@ -142,4 +142,44 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
         @Param("productIds") Collection<Long> productIds
     );
 
+    @Query(
+        value = """
+            SELECT new com.shopmind.backend.dto.ProductCardResponse(
+                p.id,
+                p.name,
+                p.brand,
+                p.price,
+                p.stock,
+                p.active,
+                c.id,
+                c.name,
+                i.imageUrl,
+                p.amazonRating,
+                p.ratingCount
+            )
+            FROM Product p
+            LEFT JOIN p.category c
+            LEFT JOIN p.images i ON i.position = 1
+            WHERE (:categoryId IS NULL OR c.id = :categoryId)
+            AND (:active IS NULL OR p.active = :active)
+            AND (:name = '' OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%'))
+                 OR LOWER(COALESCE(p.brand, '')) LIKE LOWER(CONCAT('%', :name, '%')))
+            ORDER BY p.id DESC
+        """,
+        countQuery = """
+            SELECT COUNT(p)
+            FROM Product p
+            WHERE (:categoryId IS NULL OR p.category.id = :categoryId)
+            AND (:active IS NULL OR p.active = :active)
+            AND (:name = '' OR LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%'))
+                 OR LOWER(COALESCE(p.brand, '')) LIKE LOWER(CONCAT('%', :name, '%')))
+        """
+    )
+    Page<ProductCardResponse> findAdminProductCards(
+        @Param("name") String name,
+        @Param("categoryId") Long categoryId,
+        @Param("active") Boolean active,
+        Pageable pageable
+    );
+
 }

@@ -1,0 +1,352 @@
+<div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <a
+        routerLink="/admin/products"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-primary"
+      >
+        <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Back to Product Management
+      </a>
+      <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        {{ isEditMode() ? 'Edit Product' : 'Create Product' }}
+      </h1>
+      <p class="mt-1 text-sm text-slate-500">
+        {{ isEditMode() ? 'Update catalog information, pricing, stock, and gallery images.' : 'Add a new product with its 3 required gallery images.' }}
+      </p>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+      Loading product form...
+    </div>
+  } @else if (loadError(); as err) {
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
+      <p class="text-sm font-semibold text-red-700">{{ err }}</p>
+      <a
+        routerLink="/admin/products"
+        class="mt-4 inline-block rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+      >
+        Return to Products
+      </a>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+      @if (submitError(); as err) {
+        <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          {{ err }}
+        </div>
+      }
+
+      <!-- Core Details -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/5">
+        <h2 class="mb-4 text-base font-bold text-slate-900">Product Information</h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="prod-name" class="block text-xs font-semibold text-slate-700">
+              Product Name <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="prod-name"
+              type="text"
+              formControlName="name"
+              placeholder="e.g. Logitech MX Master 3S Wireless Mouse"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('name')) {
+              <p class="mt-1 text-xs text-red-600">Product name is required.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-brand" class="block text-xs font-semibold text-slate-700">
+              Brand <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="prod-brand"
+              type="text"
+              formControlName="brand"
+              placeholder="e.g. Logitech"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('brand')) {
+              <p class="mt-1 text-xs text-red-600">Brand is required.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-category" class="block text-xs font-semibold text-slate-700">
+              Category <span class="text-red-500">*</span>
+            </label>
+            <select
+              id="prod-category"
+              formControlName="category"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            >
+              <option value="" disabled>Select a category</option>
+              @for (cat of categories(); track cat.id) {
+                <option [value]="cat.name">{{ cat.name }}</option>
+              }
+            </select>
+            @if (hasError('category')) {
+              <p class="mt-1 text-xs text-red-600">Category is required.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-price" class="block text-xs font-semibold text-slate-700">
+              Price (USD) <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="prod-price"
+              type="number"
+              step="0.01"
+              min="0.01"
+              formControlName="price"
+              placeholder="99.99"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('price')) {
+              <p class="mt-1 text-xs text-red-600">Enter a valid price greater than 0.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-stock" class="block text-xs font-semibold text-slate-700">
+              Stock Quantity <span class="text-red-500">*</span>
+            </label>
+            <input
+              id="prod-stock"
+              type="number"
+              min="0"
+              formControlName="stock"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('stock')) {
+              <p class="mt-1 text-xs text-red-600">Stock cannot be negative.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-store" class="block text-xs font-semibold text-slate-700">
+              Store (Optional)
+            </label>
+            <input
+              id="prod-store"
+              type="text"
+              formControlName="store"
+              placeholder="e.g. Logitech Official Store"
+              class="mt-1.5 h-11 w-full rounded-xl border border-slate-200 px-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+          </div>
+
+          <div class="flex items-center pt-5">
+            <label class="inline-flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-800">
+              <input
+                type="checkbox"
+                formControlName="active"
+                class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
+              />
+              Visible in storefront (Active)
+            </label>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="prod-description" class="block text-xs font-semibold text-slate-700">
+              Description
+            </label>
+            <textarea
+              id="prod-description"
+              rows="4"
+              formControlName="description"
+              placeholder="Detailed product features and specifications..."
+              class="mt-1.5 w-full rounded-xl border border-slate-200 p-3.5 text-sm text-slate-900 outline-none focus:border-primary"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Required Images -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/5">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-slate-900">
+            Product Gallery (3 Distinct Images Required) <span class="text-red-500">*</span>
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Provide 3 unique image URLs for positions 1, 2, and 3. Position 1 is used as the main catalog thumbnail.
+          </p>
+        </div>
+
+        @if (imagesArray.errors?.['duplicateImages'] && (imagesArray.touched || imagesArray.dirty)) {
+          <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700">
+            All 3 image URLs must be different.
+          </div>
+        }
+
+        <div formArrayName="images" class="space-y-4">
+          @for (group of imagesArray.controls; track $index) {
+            <div
+              [formGroupName]="$index"
+              class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-start"
+            >
+              <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                @if (group.get('imageUrl')?.value) {
+                  <img
+                    [src]="group.get('imageUrl')?.value"
+                    [alt]="'Preview ' + ($index + 1)"
+                    class="h-full w-full object-contain p-1"
+                  />
+                } @else {
+                  <div class="flex h-full w-full items-center justify-center text-[11px] font-medium text-slate-400">
+                    Img {{ $index + 1 }}
+                  </div>
+                }
+              </div>
+
+              <div class="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                  <label [for]="'img-url-' + $index" class="block text-xs font-semibold text-slate-700">
+                    Image {{ $index + 1 }} URL {{ $index === 0 ? '(Main)' : '' }} <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    [id]="'img-url-' + $index"
+                    type="url"
+                    formControlName="imageUrl"
+                    placeholder="https://..."
+                    class="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none focus:border-primary"
+                  />
+                  @if (hasImageError($index)) {
+                    <p class="mt-1 text-xs text-red-600">Image {{ $index + 1 }} URL is required.</p>
+                  }
+                </div>
+
+                <div>
+                  <label [for]="'img-variant-' + $index" class="block text-xs font-medium text-slate-600">
+                    Variant (Optional)
+                  </label>
+                  <input
+                    [id]="'img-variant-' + $index"
+                    type="text"
+                    formControlName="variant"
+                    placeholder="MAIN / PT01"
+                    class="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label [for]="'img-res-' + $index" class="block text-xs font-medium text-slate-600">
+                    Resolution (Optional)
+                  </label>
+                  <input
+                    [id]="'img-res-' + $index"
+                    type="text"
+                    formControlName="sourceResolution"
+                    placeholder="1500x1500"
+                    class="mt-1 h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-primary"
+                  />
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Optional Amazon Metadata -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/5">
+        <h2 class="mb-4 text-base font-bold text-slate-900">Metadata (Optional)</h2>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label for="prod-asin" class="block text-xs font-semibold text-slate-700">
+              Amazon ASIN
+            </label>
+            <input
+              id="prod-asin"
+              type="text"
+              maxlength="10"
+              formControlName="amazonAsin"
+              placeholder="B09HM94VDS"
+              class="mt-1.5 h-10 w-full rounded-xl border border-slate-200 px-3 text-sm uppercase text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('amazonAsin')) {
+              <p class="mt-1 text-xs text-red-600">Must be 10 letters/digits.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-rating" class="block text-xs font-semibold text-slate-700">
+              Rating (0–5)
+            </label>
+            <input
+              id="prod-rating"
+              type="number"
+              step="0.1"
+              min="0"
+              max="5"
+              formControlName="amazonRating"
+              placeholder="4.6"
+              class="mt-1.5 h-10 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('amazonRating')) {
+              <p class="mt-1 text-xs text-red-600">Rating must be 0 to 5.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-rating-count" class="block text-xs font-semibold text-slate-700">
+              Rating Count
+            </label>
+            <input
+              id="prod-rating-count"
+              type="number"
+              min="0"
+              formControlName="ratingCount"
+              placeholder="120"
+              class="mt-1.5 h-10 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+            @if (hasError('ratingCount')) {
+              <p class="mt-1 text-xs text-red-600">Cannot be negative.</p>
+            }
+          </div>
+
+          <div>
+            <label for="prod-date" class="block text-xs font-semibold text-slate-700">
+              Date First Available
+            </label>
+            <input
+              id="prod-date"
+              type="date"
+              formControlName="dateFirstAvailable"
+              class="mt-1.5 h-10 w-full rounded-xl border border-slate-200 px-3 text-sm text-slate-900 outline-none focus:border-primary"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <a
+          routerLink="/admin/products"
+          class="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Cancel
+        </a>
+        <button
+          type="submit"
+          [disabled]="submitting()"
+          class="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60"
+        >
+          @if (submitting()) {
+            Saving...
+          } @else {
+            {{ isEditMode() ? 'Save Changes' : 'Create Product' }}
+          }
+        </button>
+      </div>
+    </form>
+  }
+</div>

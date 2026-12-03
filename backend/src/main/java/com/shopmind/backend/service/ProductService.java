@@ -12,6 +12,7 @@ import com.shopmind.backend.repository.CategoryRepository;
 import com.shopmind.backend.repository.ProductRepository;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
@@ -115,11 +116,38 @@ public class ProductService {
         return productRepository.findProductCards(categoryId, PageRequest.of(page, size));
     }
 
+    // GET /api/products/admin : paginated listing for admins including inactive products.
+    @Transactional(readOnly = true)
+    public Page<ProductCardResponse> getAdminProductCards(String name, Long categoryId, Boolean active, int page, int size) {
+        if (page < 0 || size < 1 || size > 48) {
+            throw badRequest("page must be >= 0 and size must be between 1 and 48");
+        }
+        String normalizedName = name == null ? "" : name.trim();
+        return productRepository.findAdminProductCards(normalizedName, categoryId, active, PageRequest.of(page, size));
+    }
+
+    // PATCH /api/products/{id}/status : toggle active flag without resending the full product.
+    @Transactional
+    public ProductResponse updateProductStatus(Long id, boolean active) {
+        Product product = productRepository.findWithImagesById(id).orElseThrow(() -> notFound("Product not found: " + id));
+        product.setActive(active);
+        return toResponse(productRepository.saveAndFlush(product));
+    }
+
     // DELETE /api/products/{id} : hard delete, including images by cascade.
     @Transactional
     public void deleteProduct(Long id) {
         Product product = productRepository.findById(id).orElseThrow(() -> notFound("Product not found: " + id));
-        productRepository.delete(product);
+        try {
+            productRepository.delete(product);
+            productRepository.flush();
+        } catch (DataIntegrityViolationException ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cannot delete a product referenced by existing orders or carts. Deactivate it instead.",
+                    ex
+            );
+        }
     }
 
 

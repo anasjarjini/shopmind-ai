@@ -4,6 +4,7 @@ package com.shopmind.backend.controller;
 import com.shopmind.backend.dto.ProductCardResponse;
 import com.shopmind.backend.dto.ProductRequest;
 import com.shopmind.backend.dto.ProductResponse;
+import com.shopmind.backend.dto.ProductStatusRequest;
 import com.shopmind.backend.service.ProductService;
 
 import jakarta.validation.Valid;
@@ -35,6 +36,18 @@ public class ProductController {
             @RequestParam(defaultValue = "12") int size
     ) {
         return ResponseEntity.ok(productService.getProductCards(categoryId, page, size));
+    }
+
+    @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Page<ProductCardResponse>> getAdminProducts(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) Boolean active,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size
+    ) {
+        return ResponseEntity.ok(productService.getAdminProductCards(name, categoryId, active, page, size));
     }
 
 
@@ -91,6 +104,16 @@ public class ProductController {
             @Valid @RequestBody ProductRequest request
     ) {
         return ResponseEntity.ok(productService.updateProduct(id, request));
+    }
+
+
+    @PatchMapping("/{id}/status")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ProductResponse> updateProductStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody ProductStatusRequest request
+    ) {
+        return ResponseEntity.ok(productService.updateProductStatus(id, request.active()));
     }
 
 
