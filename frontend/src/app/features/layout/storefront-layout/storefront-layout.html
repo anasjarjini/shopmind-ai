@@ -1,0 +1,43 @@
+<app-store-header />
+
+<main class="min-h-[70vh]">
+  <router-outlet />
+</main>
+
+<section
+  aria-labelledby="promo-banner-title"
+  class="m-0 w-full p-0"
+>
+  <div
+    class="relative flex h-[160px] w-full items-center justify-center overflow-hidden text-center sm:h-[250px] lg:h-[330px]"
+  >
+    <img
+      src="/T.png"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 block h-full w-full object-cover object-center"
+    />
+
+    <div class="relative z-10 mx-auto max-w-2xl px-4">
+      <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-orange-200 sm:text-xs">
+        SHOPMIND COLLECTIONS
+      </p>
+
+      <h2
+        id="promo-banner-title"
+        class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-3xl"
+      >
+        Upgrade your daily setup
+        <span class="text-orange-300">with style.</span>
+      </h2>
+
+      <p class="mt-2 text-xs text-white sm:text-sm">
+        Explore our high-tech universe.
+      </p>
+    </div>
+  </div>
+</section>
+
+<app-store-footer />

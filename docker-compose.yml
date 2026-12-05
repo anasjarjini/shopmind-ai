@@ -41,28 +41,67 @@ services:
       SPRING_DATASOURCE_USERNAME: shopmind
       SPRING_DATASOURCE_PASSWORD: shopmind
       SPRING_DEVTOOLS_RESTART_ENABLED: "true"
+      SHOPMIND_AI_BASE_URL: http://ai-service:8000
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+      APP_FRONTEND_URL: ${APP_FRONTEND_URL:-http://localhost:4200}
       JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
       JWT_EXPIRATION: 86400000
+      SHOPMIND_AI_INTERNAL_KEY: shopmind
     volumes:
       - ./backend/src:/app/src
       - ./backend/pom.xml:/app/pom.xml
 
+
+
   ai-service:
-    build: ./ai-service
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+
     ports:
       - "8000:8000"
+
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: shopmind
+      DATABASE_USER: shopmind
+      DATABASE_PASSWORD: shopmind
+      SHOPMIND_AI_INTERNAL_KEY: shopmind
+
+    volumes:
+      - ./ai-service:/app
+
+    command: >
+      uvicorn main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --reload-dir /app
+
     depends_on:
       postgres:
         condition: service_healthy
-      redis:
-        condition: service_healthy
+
 
   frontend:
-    build: ./frontend
+    image: node:22-alpine
+    working_dir: /app
     ports:
-      - "3000:80"
-    depends_on:
-      - backend
+      - "3000:4200"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: >
+      sh -c "npm ci && npx ng serve --host 0.0.0.0 --port 4200 --poll 1000 --proxy-config proxy.docker.conf.json"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
 
 volumes:
   postgres_data:
+  frontend_node_modules:

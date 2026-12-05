@@ -1,0 +1,151 @@
+<div class="min-h-screen bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+  <div class="relative my-auto w-full max-w-[430px] rounded-2xl bg-white px-7 py-8 shadow-2xl">
+
+    <a
+      routerLink="/"
+      aria-label="Close and return home"
+      class="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </a>
+
+    <div class="text-center">
+      <h1 class="text-2xl font-bold tracking-tight text-gray-900">Sign in / Register</h1>
+      <p class="mt-1.5 inline-flex items-center justify-center gap-1.5 text-xs font-medium text-emerald-700">
+        <svg class="h-4 w-4 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3Zm-1 14-3.5-3.5 1.41-1.41L11 13.17l4.59-4.59L17 10l-6 6Z" />
+        </svg>
+        Your information is protected
+      </p>
+    </div>
+
+    <div class="mt-5 grid grid-cols-2 rounded-lg bg-surface p-1 text-sm">
+      <a
+        routerLink="/auth/login"
+        class="rounded-md py-2 text-center text-slate-600 transition-colors hover:text-gray-900"
+      >
+        Sign in
+      </a>
+      <span class="rounded-md bg-white py-2 text-center font-semibold text-gray-900 shadow-sm">
+        Register
+      </span>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="mt-5 space-y-3">
+      <div>
+        <input
+          type="text"
+          formControlName="fullName"
+          placeholder="Full name"
+          autocomplete="name"
+          [class.border-red-400]="fullName.invalid && fullName.touched"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+        />
+        @if (fullName.hasError('required') && fullName.touched) {
+          <p class="mt-1 text-xs text-red-600">Full name is required.</p>
+        }
+        @if (fullName.hasError('minlength') && fullName.touched) {
+          <p class="mt-1 text-xs text-red-600">Must be at least 2 characters.</p>
+        }
+      </div>
+
+      <div>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Email address"
+          autocomplete="email"
+          [class.border-red-400]="email.invalid && email.touched"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+        />
+        @if (email.hasError('required') && email.touched) {
+          <p class="mt-1 text-xs text-red-600">Email is required.</p>
+        }
+        @if (email.hasError('email') && email.touched) {
+          <p class="mt-1 text-xs text-red-600">Please enter a valid email address.</p>
+        }
+      </div>
+
+      <div>
+        <div class="relative">
+          <input
+            [type]="showPassword() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Min. 8 chars, uppercase, lowercase, digit & special character"
+            autocomplete="new-password"
+            [class.border-red-400]="password.invalid && password.touched"
+            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 pr-11 text-sm text-gray-900 placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+          />
+          <button
+            type="button"
+            (click)="showPassword.set(!showPassword())"
+            aria-label="Toggle password visibility"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-gray-800"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z" />
+            </svg>
+          </button>
+        </div>
+
+        @if (password.value) {
+          <div class="mt-2">
+            <div class="flex h-1.5 gap-1">
+              @for (i of [1, 2, 3, 4, 5]; track i) {
+                <div
+                  class="flex-1 rounded-full transition-all duration-300"
+                  [class]="i <= strengthScore ? strengthColor : 'bg-gray-200'"
+                ></div>
+              }
+            </div>
+            <p class="mt-1 text-xs" [class]="strengthScore >= 4 ? 'text-green-600' : strengthScore >= 2 ? 'text-yellow-600' : 'text-red-500'">
+              {{ strengthLabel }}
+            </p>
+          </div>
+        }
+
+        @if (password.hasError('required') && password.touched) {
+          <p class="mt-1 text-xs text-red-600">Password is required.</p>
+        }
+        @if (password.hasError('passwordStrength') && password.touched) {
+          <p class="mt-1 text-xs text-red-600">Must include uppercase, lowercase, digit, and special character.</p>
+        }
+      </div>
+
+      <div>
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm password"
+          autocomplete="new-password"
+          [class.border-red-400]="(confirmPassword.dirty || confirmPassword.touched) && form.hasError('passwordsMismatch')"
+          class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 placeholder:text-slate-500 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+        />
+        @if ((confirmPassword.dirty || confirmPassword.touched) && form.hasError('passwordsMismatch')) {
+          <p class="mt-1 text-xs text-red-600">Passwords do not match.</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="form.invalid || loading()"
+        class="w-full rounded-lg bg-primary py-3 text-sm font-semibold text-white transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-white"
+      >
+        @if (loading()) {
+          Creating account…
+        } @else {
+          Create Account
+        }
+      </button>
+    </form>
+
+    <p class="mt-6 border-t border-gray-200 pt-4 text-center text-[11px] leading-relaxed text-slate-500">
+      By continuing, you confirm that you have read and accepted our
+      <span class="underline">Terms of Service</span> and
+      <span class="underline">Privacy Policy</span>.
+    </p>
+  </div>
+</div>
